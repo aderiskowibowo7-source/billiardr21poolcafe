@@ -47,6 +47,7 @@
             letter-spacing: 1px;
         }
 
+        /* HEADER BRANDING NEON GLOW */
         .brand-subtitle {
             font-size: 1.5rem !important;
             font-weight: 900 !important;
@@ -122,6 +123,7 @@
             max-width: 500px;
         }
 
+        /* BACKGROUND GAMBAR DI MODE LANDSCAPE KASIR DAN TV DISPLAY */
         body.landscape-mode, body.tv-mode {
             background: linear-gradient(rgba(15, 23, 42, 0.70), rgba(15, 23, 42, 0.70)), 
                         url('bg-tv.png') no-repeat center center / cover !important;
@@ -135,6 +137,7 @@
             gap: 10px;
         }
 
+        /* KARTU MEJA GLASSMORPHISM TRANSPARAN */
         body.landscape-mode .table-card,
         body.tv-mode .table-card {
             background: rgba(15, 23, 42, 0.25) !important;
@@ -172,6 +175,7 @@
         .table-card.warning { border-color: var(--warning) !important; }
         .table-card.expired { border-color: var(--danger) !important; }
 
+        /* CARD HEADER ROW DENGAN TOMBOL LAMPU PINDAH ATAS */
         .card-header-row {
             display: flex; justify-content: space-between; align-items: center;
             width: 100%; margin-bottom: 6px; border-bottom: 1px dashed rgba(255, 255, 255, 0.2); padding-bottom: 6px;
@@ -253,6 +257,7 @@
         .btn-move { background-color: #8b5cf6; color: white; font-weight: bold; }
         .btn-note { background-color: #d97706; color: white; }
         
+        /* DESAIN TOMBOL LAMPU HEADER ATAS */
         .btn-header-light { 
             padding: 3px 8px; border: none; border-radius: 6px; font-weight: bold; 
             font-size: 0.72rem; cursor: pointer; color: white; transition: all 0.2s ease;
@@ -300,21 +305,6 @@
             align-items: center; flex-wrap: wrap; gap: 10px;
         }
         .history-summary-total { font-weight: bold; font-size: 0.95rem; color: var(--accent); }
-
-        .recap-stat-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-        .recap-stat-card {
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            padding: 8px 10px;
-        }
-        .recap-stat-label { font-size: 0.72rem; color: #94a3b8; }
-        .recap-stat-val { font-size: 0.95rem; font-weight: bold; margin-top: 2px; }
         
         body.tv-mode {
             padding: 8px !important; height: 100vh; box-sizing: border-box; overflow: hidden;
@@ -395,7 +385,7 @@
     </div>
 
     <div class="grid-container" id="tablesGrid"></div>
-    <!-- MODAL POP-UP PILIH DURASI MEJA -->
+        <!-- MODAL POP-UP PILIH DURASI MEJA -->
     <div class="modal-overlay" id="durationModal">
         <div class="modal-content" style="max-width:380px;">
             <div class="modal-title" id="durationModalTitle">Mulai Meja X</div>
@@ -529,7 +519,7 @@
                     <button class="btn-action" style="background:#d97706; color:white; border:none; padding:8px; border-radius:6px; font-weight:bold; cursor:pointer;" onclick="openInventoryModal()">📦 Stok Cafe</button>
                     <button class="btn-action" style="background:#8b5cf6; color:white; border:none; padding:8px; border-radius:6px; font-weight:bold; cursor:pointer;" onclick="openHistoryModal()">📜 Riwayat Transaksi</button>
                     <button class="btn-action" style="background:#16a34a; color:white; border:none; padding:8px; border-radius:6px; font-weight:bold; cursor:pointer;" onclick="sendWaReport()">📱 Kirim WA Shift</button>
-                    <button class="btn-action" style="background:#e11d48; color:white; border:none; padding:9px; border-radius:6px; font-weight:bold; cursor:pointer; grid-column: span 2;" onclick="openMonthlyRecapModal()">📅 Rekap Bulanan & Export PDF</button>
+                    <button class="btn-action" style="background:#e11d48; color:white; border:none; padding:8px; border-radius:6px; font-weight:bold; cursor:pointer; grid-column: span 2;" onclick="openMonthlyRecapModal()">📅 Rekap Bulanan & Export PDF</button>
                 </div>
                 <div class="btn-owner-only" style="margin-top:8px; display:flex; gap:8px;">
                     <button class="btn-action" style="background:#0284c7; color:white; border:none; flex:1; padding:8px; border-radius:6px; font-weight:bold; cursor:pointer;" onclick="openStaffManagerModal()">👥 Kelola Karyawan</button>
@@ -709,7 +699,7 @@
         <div class="modal-content" style="max-width:680px;">
             <div class="modal-title">RIWAYAT TRANSAKSI OPERASIONAL</div>
             <div style="margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-                <div style="display:flex; align-items:center; gap:8px;">
+                <div style="display:flex; align-items:center; gap:10px;">
                     <label>Filter Tanggal:</label>
                     <input type="date" id="historyDateFilter" style="padding:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:white;" onchange="renderHistoryTable()">
                 </div>
@@ -776,22 +766,22 @@
                 </div>
             </div>
 
-            <div class="recap-stat-grid">
-                <div class="recap-stat-card">
-                    <div class="recap-stat-label">💵 Total Tunai (Cash)</div>
-                    <div class="recap-stat-val" id="mRecapTunai" style="color:#4ade80;">Rp 0</div>
+            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:12px;">
+                <div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:8px 10px;">
+                    <div style="font-size:0.72rem; color:#94a3b8;">💵 Total Tunai (Cash)</div>
+                    <div id="mRecapTunai" style="font-size:0.95rem; font-weight:bold; color:#4ade80; margin-top:2px;">Rp 0</div>
                 </div>
-                <div class="recap-stat-card">
-                    <div class="recap-stat-label">📱 Total QRIS</div>
-                    <div class="recap-stat-val" id="mRecapQris" style="color:#38bdf8;">Rp 0</div>
+                <div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:8px 10px;">
+                    <div style="font-size:0.72rem; color:#94a3b8;">📱 Total QRIS</div>
+                    <div id="mRecapQris" style="font-size:0.95rem; font-weight:bold; color:#38bdf8; margin-top:2px;">Rp 0</div>
                 </div>
-                <div class="recap-stat-card">
-                    <div class="recap-stat-label">🎱 Sewa Meja / ☕ Cafe</div>
-                    <div class="recap-stat-val" id="mRecapBreakdown" style="color:#facc15; font-size:0.82rem;">Rp 0 / Rp 0</div>
+                <div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:8px 10px;">
+                    <div style="font-size:0.72rem; color:#94a3b8;">🎱 Sewa Meja / ☕ Cafe</div>
+                    <div id="mRecapBreakdown" style="font-size:0.82rem; font-weight:bold; color:#facc15; margin-top:2px;">Rp 0 / Rp 0</div>
                 </div>
-                <div class="recap-stat-card" style="border-color:#22c55e;">
-                    <div class="recap-stat-label">💰 GRAND TOTAL OMSET (<span id="mRecapSesi">0</span> Sesi)</div>
-                    <div class="recap-stat-val" id="mRecapTotal" style="color:#22c55e; font-size:1.05rem;">Rp 0</div>
+                <div style="background:#0f172a; border:1px solid #22c55e; border-radius:8px; padding:8px 10px;">
+                    <div style="font-size:0.72rem; color:#94a3b8;">💰 GRAND TOTAL (<span id="mRecapSesi">0</span> Sesi)</div>
+                    <div id="mRecapTotal" style="font-size:1.05rem; font-weight:bold; color:#22c55e; margin-top:2px;">Rp 0</div>
                 </div>
             </div>
 
@@ -841,7 +831,7 @@
             <p>-- <span id="printFooterBizName">R21 Pool & Cafe</span> --</p>
         </div>
     </div>
-    <script>
+            <script>
         var db = null;
         var isCloudConnected = false;
 
@@ -1929,85 +1919,38 @@
                 alert("✅ Pembayaran Berhasil & Status Meja " + (index + 1) + " Set LUNAS!" + offlineTag);
             }
         }
-        function openPosCafeModal() {
-            posCartList = [];
-            document.getElementById('posCustName').value = '';
-            document.getElementById('posItemQty').value = 1;
-            populatePosSelect();
-            renderPosCart();
-            document.getElementById('posCafeModal').style.display = 'flex';
-        }
-        function closePosCafeModal() { document.getElementById('posCafeModal').style.display = 'none'; }
+        function showPreviewTrx(key) {
+            var item = dailyHistoryRaw[key];
+            if (!item) return;
 
-        function populatePosSelect() {
-            var select = document.getElementById('posItemSelect');
-            select.innerHTML = '<option value="">-- Pilih Barang dari Stok --</option>';
-            Object.keys(inventoryData).forEach(function(itemName) {
-                var item = inventoryData[itemName];
-                if (item.stock > 0) {
-                    select.innerHTML += '<option value="' + itemName + '">' + itemName + ' (Stok: ' + item.stock + ' - ' + formatRupiah(item.price) + ')</option>';
-                }
-            });
-        }
+            var body = document.getElementById('previewTrxBody');
+            var fnbHtml = "";
+            if (item.fnbList && item.fnbList.length > 0) {
+                fnbHtml = "<div style='margin-top:6px; font-weight:bold;'>Pesanan Cafe:</div>";
+                item.fnbList.forEach(function(f) {
+                    fnbHtml += "<div style='display:flex; justify-content:space-between;'><span>- " + f.name + "</span><span>" + formatRupiah(f.price) + "</span></div>";
+                });
+            }
 
-        function addPosCafeItem() {
-            var itemName = document.getElementById('posItemSelect').value;
-            var qty = parseInt(document.getElementById('posItemQty').value) || 1;
-            if (!itemName) { alert("Pilih barang terlebih dahulu!"); return; }
-            var item = inventoryData[itemName];
-            if (!item || item.stock < qty) { alert("Stok tidak mencukupi!"); return; }
-            var existing = posCartList.find(function(i) { return i.name === itemName; });
-            if (existing) { existing.qty += qty; existing.totalPrice = existing.qty * item.price; } 
-            else { posCartList.push({ name: itemName, qty: qty, unitPrice: item.price, totalPrice: qty * item.price }); }
-            renderPosCart();
+            var noteHtml = item.note ? "<div><b>Catatan:</b> " + item.note + "</div>" : "";
+
+            body.innerHTML = 
+                "<div><b>Tanggal/Jam:</b> " + (item.date || '-') + " (" + (item.time || '-') + ")</div>" +
+                "<div><b>Layanan:</b> " + (item.table === 'CAFE' ? 'Pesanan Cafe' : 'Sewa Meja ' + item.table) + "</div>" +
+                "<div><b>Pelanggan:</b> " + (item.customer || '-').toUpperCase() + "</div>" +
+                noteHtml +
+                "<div><b>Durasi:</b> " + (item.duration || 0) + " Min (" + formatRupiah(item.tablePrice || 0) + ")</div>" +
+                fnbHtml +
+                "<div style='border-top:1px dashed #334155; margin-top:8px; padding-top:6px; font-size:1rem; font-weight:bold; color:#38bdf8; display:flex; justify-content:space-between;'>" +
+                "<span>TOTAL:</span><span>" + formatRupiah(item.total || 0) + "</span>" +
+                "</div>" +
+                "<div><b>Metode:</b> " + item.method + "</div>";
+
+            document.getElementById('previewTrxModal').style.display = 'flex';
         }
 
-        function removePosCartItem(idx) { posCartList.splice(idx, 1); renderPosCart(); }
-
-        function renderPosCart() {
-            var container = document.getElementById('posCartList');
-            container.innerHTML = ''; var grandTotal = 0;
-            posCartList.forEach(function(item, idx) {
-                grandTotal += item.totalPrice;
-                container.innerHTML += '<div class="fnb-added-item"><span>' + item.name + ' (' + item.qty + 'x) - <b>' + formatRupiah(item.totalPrice) + '</b></span><button class="btn-del-item" onclick="removePosCartItem(' + idx + ')">Hapus</button></div>';
-            });
-            document.getElementById('posCartTotal').innerText = formatRupiah(grandTotal);
-        }
-
-        function processPosCafePayment() {
-            if (posCartList.length === 0) { alert("Keranjang belanja masih kosong!"); return; }
-            var custName = document.getElementById('posCustName').value.trim() || "TAMU CAFE";
-            var method = document.getElementById('posPayMethod').value;
-            var grandTotal = 0; var formattedFnbList = [];
-
-            posCartList.forEach(function(cItem) {
-                grandTotal += cItem.totalPrice;
-                var newStock = Math.max(0, (inventoryData[cItem.name].stock || 0) - cItem.qty);
-                inventoryData[cItem.name].stock = newStock;
-                syncInventoryStock(cItem.name, newStock);
-                for (var q = 0; q < cItem.qty; q++) { formattedFnbList.push({ name: cItem.name, price: cItem.unitPrice }); }
-            });
-
-            var now = new Date();
-            var historyItem = {
-                time: now.toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'}),
-                date: now.toLocaleDateString('id-ID'),
-                opDate: getOperationalDate(now),
-                table: "CAFE",
-                customer: custName.toUpperCase(),
-                duration: 0,
-                tablePrice: 0,
-                fnbPrice: grandTotal,
-                total: grandTotal,
-                method: method,
-                cashPaid: method === 'Tunai' ? grandTotal : 0,
-                qrisPaid: method === 'QRIS' ? grandTotal : 0,
-                fnbList: formattedFnbList
-            };
-
-            pushHistoryData(historyItem);
-            closePosCafeModal();
-            alert("✅ Transaksi Cafe Berhasil Disimpan!" + (isCloudConnected ? "" : " (Offline Mode)"));
+        function closePreviewTrxModal() {
+            document.getElementById('previewTrxModal').style.display = 'none';
         }
 
         function openInventoryModal() { renderInventoryList(); document.getElementById('inventoryModal').style.display = 'flex'; }
@@ -2017,102 +1960,67 @@
             var name = document.getElementById('invItemName').value.trim();
             var price = parseInt(document.getElementById('invItemPrice').value) || 0;
             var stock = parseInt(document.getElementById('invItemStock').value) || 0;
-            if (!name || price <= 0) { alert("Nama barang dan harga jual harus valid!"); return; }
-            var cleanKey = name.replace(/[.#$\[\]]/g, "");
-            inventoryData[cleanKey] = { price: price, stock: stock };
+            if (!name || price <= 0) { alert("Isi nama dan harga!"); return; }
+
+            inventoryData[name] = { price: price, stock: stock };
             saveToLocalCache(LOCAL_KEYS.inventory, inventoryData);
+            renderInventoryList();
+            populateStockDropdowns();
+
             if (db && isCloudConnected) {
-                db.ref('inventory/' + cleanKey).set({ price: price, stock: stock });
+                db.ref('inventory/' + name).set({ price: price, stock: stock });
             } else {
                 localStorage.setItem(LOCAL_KEYS.dirtyInventory, '1');
             }
+            
+            alert("Barang '" + name + "' tersimpan!");
             document.getElementById('invItemName').value = '';
             document.getElementById('invItemPrice').value = '';
             document.getElementById('invItemStock').value = '';
-            renderInventoryList();
-        }
-
-        function adjustInventoryStock(itemName, delta) {
-            var current = inventoryData[itemName].stock || 0;
-            var updated = Math.max(0, current + delta);
-            inventoryData[itemName].stock = updated;
-            syncInventoryStock(itemName, updated);
-            renderInventoryList();
-        }
-
-        function deleteInventoryItem(itemName) {
-            if (confirm("Hapus barang '" + itemName + "' dari daftar stok?")) {
-                delete inventoryData[itemName];
-                saveToLocalCache(LOCAL_KEYS.inventory, inventoryData);
-                if (db && isCloudConnected) {
-                    db.ref('inventory/' + itemName).remove();
-                } else {
-                    localStorage.setItem(LOCAL_KEYS.dirtyInventory, '1');
-                }
-                renderInventoryList();
-            }
         }
 
         function renderInventoryList() {
             var container = document.getElementById('inventoryListContainer');
-            container.innerHTML = '';
-            Object.keys(inventoryData).forEach(function(itemName) {
-                var item = inventoryData[itemName];
-                container.innerHTML += '<div class="fnb-added-item"><div><b>' + itemName + '</b> (' + formatRupiah(item.price) + ')<br><small style="color:#38bdf8;">Sisa Stok: ' + item.stock + '</small></div><div style="display:flex; gap:5px;"><button class="btn-action" style="background:#16a34a; color:white; border:none; border-radius:4px; padding:2px 8px; cursor:pointer;" onclick="adjustInventoryStock(\'' + itemName + '\', 1)">+1</button><button class="btn-action" style="background:#eab308; color:white; border:none; border-radius:4px; padding:2px 8px; cursor:pointer;" onclick="adjustInventoryStock(\'' + itemName + '\', -1)">-1</button><button class="btn-del-item" onclick="deleteInventoryItem(\'' + itemName + '\')">Hapus</button></div></div>';
+            if (!container) return; container.innerHTML = '';
+            var keys = Object.keys(inventoryData);
+            if (keys.length === 0) {
+                container.innerHTML = '<div style="color:#94a3b8; text-align:center; padding:10px;">Belum ada stok</div>'; return;
+            }
+            keys.forEach(function(key) {
+                var item = inventoryData[key];
+                var row = document.createElement('div'); row.className = 'fnb-added-item';
+                row.innerHTML = '<div><b>' + key + '</b> - ' + formatRupiah(item.price) + ' (Stok: ' + (item.stock || 0) + ')</div>' +
+                    '<button class="btn-del-item" onclick="deleteInventoryItem(\'' + key + '\')">Hapus</button>';
+                container.appendChild(row);
             });
         }
 
-        function openStaffManagerModal() { renderStaffList(); document.getElementById('staffManagerModal').style.display = 'flex'; }
-        function closeStaffManagerModal() { document.getElementById('staffManagerModal').style.display = 'none'; }
-
-        function addStaffAccount() {
-            var user = document.getElementById('newStaffUsername').value.trim();
-            var pass = document.getElementById('newStaffPassword').value.trim();
-            if (!user || !pass) { alert("Isi Username dan Password karyawan!"); return; }
-            if (user.toLowerCase() === 'owner') { alert("Username 'owner' tidak bisa digunakan!"); return; }
-            var cleanUser = user.replace(/[.#$\[\]]/g, "");
-            staffAccounts[cleanUser] = { password: pass };
-            saveToLocalCache(LOCAL_KEYS.staffs, staffAccounts);
-            if (db && isCloudConnected) db.ref('staffs/' + cleanUser).set({ password: pass });
-            document.getElementById('newStaffUsername').value = '';
-            document.getElementById('newStaffPassword').value = '';
-            renderStaffList();
-        }
-
-        function deleteStaffAccount(username) {
-            if (confirm("Hapus akun karyawan '" + username + "'?")) {
-                delete staffAccounts[username];
-                saveToLocalCache(LOCAL_KEYS.staffs, staffAccounts);
-                if (db && isCloudConnected) db.ref('staffs/' + username).remove();
-                renderStaffList();
+        function deleteInventoryItem(key) {
+            if (confirm("Hapus '" + key + "'?")) { 
+                delete inventoryData[key];
+                saveToLocalCache(LOCAL_KEYS.inventory, inventoryData);
+                renderInventoryList();
+                populateStockDropdowns();
+                if (db && isCloudConnected) {
+                    db.ref('inventory/' + key).remove();
+                } else {
+                    localStorage.setItem(LOCAL_KEYS.dirtyInventory, '1');
+                }
             }
         }
 
-        function renderStaffList() {
-            var container = document.getElementById('staffListContainer');
-            container.innerHTML = '';
-            Object.keys(staffAccounts).forEach(function(u) {
-                container.innerHTML += '<div class="fnb-added-item"><span><b>' + u + '</b> (Pass: ' + staffAccounts[u].password + ')</span><button class="btn-del-item" onclick="deleteStaffAccount(\'' + u + '\')">Hapus</button></div>';
-            });
-        }
+        function populateStockDropdowns() {
+            var sel1 = document.getElementById('posItemSelect');
+            var sel2 = document.getElementById('tableFnbStockSelect');
+            if (sel1) sel1.innerHTML = '<option value="">-- Pilih Barang stok --</option>';
+            if (sel2) sel2.innerHTML = '<option value="">-- Pilih Barang --</option>';
 
-        function openFnbModal(index) {
-            activeFnbTableIndex = index;
-            var currentFnb = tablesData[index] && tablesData[index].fnbList ? tablesData[index].fnbList : [];
-            tempFnbList = JSON.parse(JSON.stringify(currentFnb));
-            var selectEl = document.getElementById('tableFnbStockSelect');
-            selectEl.innerHTML = '<option value="">-- Pilih Dari Stok Barang --</option>';
-            Object.keys(inventoryData).forEach(function(itemName) {
-                var item = inventoryData[itemName];
-                if (item.stock > 0) {
-                    selectEl.innerHTML += '<option value="' + itemName + '">' + itemName + ' (Stok: ' + item.stock + ' - ' + formatRupiah(item.price) + ')</option>';
-                }
+            Object.keys(inventoryData).forEach(function(k) {
+                var item = inventoryData[k];
+                var opt = '<option value="' + k + '">' + k + ' - ' + formatRupiah(item.price) + ' (Stok: ' + (item.stock || 0) + ')</option>';
+                if (sel1) sel1.innerHTML += opt;
+                if (sel2) sel2.innerHTML += opt;
             });
-            document.getElementById('modalTableTitle').innerText = "Pesanan Cafe - Meja " + (index + 1);
-            document.getElementById('manualFnbName').value = '';
-            document.getElementById('manualFnbPrice').value = '';
-            renderFnbAddedList();
-            document.getElementById('fnbModal').style.display = 'flex';
         }
 
         function autoFillTableFnbPrice() {
@@ -2122,204 +2030,393 @@
                 document.getElementById('manualFnbPrice').value = inventoryData[selectedName].price;
             }
         }
-        function closeFnbModal() { document.getElementById('fnbModal').style.display = 'none'; }
+
+        function openPosCafeModal() {
+            posCartList = []; document.getElementById('posCustName').value = ''; renderPosCart();
+            populateStockDropdowns();
+            document.getElementById('posCafeModal').style.display = 'flex';
+        }
+        function closePosCafeModal() { document.getElementById('posCafeModal').style.display = 'none'; }
+
+        function addPosCafeItem() {
+            var nameSelect = document.getElementById('posItemSelect').value;
+            var qty = parseInt(document.getElementById('posItemQty').value) || 1;
+            if (!nameSelect || !inventoryData[nameSelect]) { alert("Pilih barang dari stok!"); return; }
+            var item = inventoryData[nameSelect];
+            if ((item.stock || 0) < qty) { alert("Stok tidak mencukupi!"); return; }
+
+            posCartList.push({ name: nameSelect, price: item.price * qty, qty: qty, unitPrice: item.price });
+            renderPosCart();
+        }
+
+        function deletePosCartItem(idx) { posCartList.splice(idx, 1); renderPosCart(); }
+
+        function renderPosCart() {
+            var container = document.getElementById('posCartList'); container.innerHTML = '';
+            var total = 0;
+            posCartList.forEach(function(item, idx) {
+                total += item.price;
+                var row = document.createElement('div'); row.className = 'fnb-added-item';
+                row.innerHTML = '<div><b>' + item.name + '</b> (' + item.qty + 'x) - ' + formatRupiah(item.price) + '</div>' +
+                    '<button class="btn-del-item" onclick="deletePosCartItem(' + idx + ')">Hapus</button>';
+                container.appendChild(row);
+            });
+            document.getElementById('posCartTotal').innerText = formatRupiah(total);
+        }
+
+        function processPosCafePayment() {
+            var cust = document.getElementById('posCustName').value.trim() || 'PEMBELI CAFE';
+            var method = document.getElementById('posPayMethod').value;
+            var total = 0; posCartList.forEach(function(i) { total += i.price; });
+            if (posCartList.length === 0 || total === 0) { alert("Keranjang kosong!"); return; }
+
+            var now = new Date();
+            var historyItem = {
+                time: now.toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'}),
+                date: now.toLocaleDateString('id-ID'),
+                opDate: getOperationalDate(now),
+                table: 'CAFE', customer: cust.toUpperCase(),
+                duration: 0, tablePrice: 0, fnbPrice: total, total: total,
+                method: method, cashPaid: method === 'Tunai' ? total : 0,
+                qrisPaid: method === 'QRIS' ? total : 0, fnbList: posCartList
+            };
+
+            posCartList.forEach(function(i) {
+                if (inventoryData[i.name]) {
+                    var newStock = (inventoryData[i.name].stock || 0) - i.qty;
+                    inventoryData[i.name].stock = newStock < 0 ? 0 : newStock;
+                    syncInventoryStock(i.name, inventoryData[i.name].stock);
+                }
+            });
+
+            pushHistoryData(historyItem);
+
+            closePosCafeModal();
+            var offlineTag = isCloudConnected ? "" : " (Tersimpan Lokal - Offline)";
+            alert("✅ Transaksi Cafe Berhasil Disimpan!" + offlineTag);
+        }
+        function openFnbModal(index) {
+            activeFnbTableIndex = index;
+            tempFnbList = JSON.parse(JSON.stringify(tablesData[index].fnbList || []));
+            document.getElementById('modalTableTitle').innerText = "Pesanan Cafe - Meja " + (index + 1);
+            document.getElementById('manualFnbName').value = ""; document.getElementById('manualFnbPrice').value = "";
+            populateStockDropdowns();
+            renderTempFnbList();
+            document.getElementById('fnbModal').style.display = 'flex';
+        }
 
         function addManualFnbItem() {
             var name = document.getElementById('manualFnbName').value.trim();
             var price = parseInt(document.getElementById('manualFnbPrice').value) || 0;
-            if (name === "" || price <= 0) { alert("Masukkan nama pesanan dan harga yang valid!"); return; }
+            if (!name || price <= 0) { alert("Isi pesanan!"); return; }
+            
             if (inventoryData[name]) {
-                if (inventoryData[name].stock > 0) {
-                    var updatedStock = inventoryData[name].stock - 1;
-                    inventoryData[name].stock = updatedStock;
-                    syncInventoryStock(name, updatedStock);
-                } else { alert("Stok " + name + " sudah habis!"); return; }
+                var currentStock = inventoryData[name].stock || 0;
+                if (currentStock > 0) { 
+                    inventoryData[name].stock = currentStock - 1;
+                    syncInventoryStock(name, inventoryData[name].stock);
+                }
             }
-            tempFnbList.push({ name: name, price: price });
-            document.getElementById('manualFnbName').value = '';
-            document.getElementById('manualFnbPrice').value = '';
-            document.getElementById('tableFnbStockSelect').value = '';
-            renderFnbAddedList();
+
+            tempFnbList.push({ name: name, price: price, qty: 1 });
+            document.getElementById('manualFnbName').value = ""; document.getElementById('manualFnbPrice').value = "";
+            renderTempFnbList();
         }
 
-        function removeFnbItem(idx) {
-            var removed = tempFnbList[idx];
-            if (removed && inventoryData[removed.name]) {
-                var updatedStock = (inventoryData[removed.name].stock || 0) + 1;
-                inventoryData[removed.name].stock = updatedStock;
-                syncInventoryStock(removed.name, updatedStock);
-            }
-            tempFnbList.splice(idx, 1);
-            renderFnbAddedList();
-        }
+        function deleteTempFnbItem(idx) { tempFnbList.splice(idx, 1); renderTempFnbList(); }
 
-        function renderFnbAddedList() {
-            var container = document.getElementById('fnbAddedList');
-            container.innerHTML = '';
+        function renderTempFnbList() {
+            var container = document.getElementById('fnbAddedList'); container.innerHTML = '';
+            if (tempFnbList.length === 0) {
+                container.innerHTML = '<div style="color:#94a3b8; text-align:center; padding:10px;">Belum ada pesanan</div>'; return;
+            }
             tempFnbList.forEach(function(item, idx) {
-                container.innerHTML += '<div class="fnb-added-item"><span>' + item.name + ' - <b>' + formatRupiah(item.price) + '</b></span><button class="btn-del-item" onclick="removeFnbItem(' + idx + ')">Hapus</button></div>';
+                var row = document.createElement('div'); row.className = 'fnb-added-item';
+                row.innerHTML = '<div><b>' + item.name + '</b> - ' + formatRupiah(item.price) + '</div><button class="btn-del-item" onclick="deleteTempFnbItem(' + idx + ')">Hapus</button>';
+                container.appendChild(row);
             });
         }
 
+        function closeFnbModal() { document.getElementById('fnbModal').style.display = 'none'; }
         function saveFnbModal() {
-            if (activeFnbTableIndex !== null) {
-                tablesData[activeFnbTableIndex].fnbList = tempFnbList;
+            if (activeFnbTableIndex !== null) { 
+                tablesData[activeFnbTableIndex].fnbList = tempFnbList; 
                 syncTablesData();
                 renderTables();
-                closeFnbModal();
             }
+            closeFnbModal();
+        }
+
+        function openStaffManagerModal() { renderStaffList(); document.getElementById('staffManagerModal').style.display = 'flex'; }
+        function closeStaffManagerModal() { document.getElementById('staffManagerModal').style.display = 'none'; }
+
+        function addStaffAccount() {
+            var uInput = document.getElementById('newStaffUsername');
+            var pInput = document.getElementById('newStaffPassword');
+            var u = uInput.value.trim(); var p = pInput.value.trim();
+            if (!u || !p) { alert("Isi Username dan Password!"); return; }
+            if (u.toLowerCase() === 'owner') { alert("Username 'owner' dilarang!"); return; }
+
+            staffAccounts[u] = { password: p, role: 'kasir' };
+            saveToLocalCache(LOCAL_KEYS.staffs, staffAccounts);
+            renderStaffList();
+            if (db && isCloudConnected) db.ref('staffs/' + u).set({ password: p, role: 'kasir' });
+
+            alert("Akun '" + u + "' dibuat!"); uInput.value = ''; pInput.value = '';
+        }
+
+        function deleteStaffAccount(u) {
+            if (confirm("Hapus akun '" + u + "'?")) { 
+                delete staffAccounts[u];
+                saveToLocalCache(LOCAL_KEYS.staffs, staffAccounts);
+                renderStaffList();
+                if (db && isCloudConnected) db.ref('staffs/' + u).remove();
+            }
+        }
+
+        function renderStaffList() {
+            var container = document.getElementById('staffListContainer');
+            if (!container) return; container.innerHTML = '';
+            var keys = Object.keys(staffAccounts);
+            if (keys.length === 0) {
+                container.innerHTML = '<div style="color:#94a3b8; text-align:center; padding:10px;">Belum ada akun karyawan</div>'; return;
+            }
+            keys.forEach(function(key) {
+                var row = document.createElement('div'); row.className = 'fnb-added-item';
+                row.innerHTML = '<div>👤 <b>' + key + '</b> (' + (staffAccounts[key].role || 'kasir') + ')</div>' +
+                    '<button class="btn-del-item" onclick="deleteStaffAccount(\'' + key + '\')">Hapus</button>';
+                container.appendChild(row);
+            });
         }
 
         function getOperationalDate(dateObj) {
             var d = new Date(dateObj);
-            if (d.getHours() < 6) {
-                d.setDate(d.getDate() - 1);
-            }
-            var year = d.getFullYear();
-            var month = String(d.getMonth() + 1).padStart(2, '0');
-            var day = String(d.getDate()).padStart(2, '0');
-            return year + '-' + month + '-' + day;
-        }
-
-        function getRecordOpDate(item) {
-            if (item.opDate) return item.opDate;
-            if (!item.date) return "";
-            var parts = item.date.split('/');
-            if (parts.length !== 3) return "";
-            var d = new Date(parts[2], parts[1] - 1, parts[0]);
-            if (item.time) {
-                var cleanTime = item.time.replace('.', ':');
-                var jam = parseInt(cleanTime.split(':')[0]);
-                if (!isNaN(jam) && jam < 6) {
-                    d.setDate(d.getDate() - 1);
-                }
-            }
-            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            if (d.getHours() < 8) { d.setDate(d.getDate() - 1); }
+            return d.toLocaleDateString('id-ID');
         }
 
         function openHistoryModal() {
-            var dateFilter = document.getElementById('historyDateFilter');
-            if (!dateFilter.value) {
-                dateFilter.value = getOperationalDate(new Date());
+            var filterInput = document.getElementById('historyDateFilter');
+            if (filterInput && !filterInput.value) {
+                var d = new Date();
+                if (d.getHours() < 8) d.setDate(d.getDate() - 1);
+                filterInput.value = d.toISOString().split('T')[0];
             }
             renderHistoryTable();
             document.getElementById('historyModal').style.display = 'flex';
         }
-        function closeHistoryModal() { document.getElementById('historyModal').style.display = 'none'; }
 
-        function renderHistoryTable() {
-            var tbody = document.getElementById('historyTableBody');
-            var cafeTbody = document.getElementById('cafeSummaryTableBody');
+        function renderCafeSummary() {
+            var tbody = document.getElementById('cafeSummaryTableBody');
+            if (!tbody) return;
             tbody.innerHTML = '';
-            if (cafeTbody) cafeTbody.innerHTML = '';
 
             var filterVal = document.getElementById('historyDateFilter').value;
-            var totalCount = 0;
-            var totalAmount = 0;
-            var cafeSalesMap = {};
-            var totalCafeRevenue = 0;
+            var targetOpDate = filterVal ? new Date(filterVal).toLocaleDateString('id-ID') : getOperationalDate(new Date());
+
+            var itemTotals = {};
 
             Object.keys(dailyHistoryRaw).forEach(function(key) {
                 var item = dailyHistoryRaw[key];
-                if (item.isSpecialBonus) return;
+                var itemOpDate = item.opDate || item.date;
 
-                var itemOpDate = getRecordOpDate(item);
-                if (filterVal && itemOpDate && itemOpDate !== filterVal) return;
+                if (itemOpDate === targetOpDate && item.fnbList && Array.isArray(item.fnbList)) {
+                    item.fnbList.forEach(function(fnb) {
+                        var name = fnb.name;
+                        var qty = parseInt(fnb.qty) || 1;
+                        var price = parseInt(fnb.price) || 0;
 
-                totalCount++;
-                totalAmount += (parseInt(item.total) || 0);
-
-                if (item.fnbList && Array.isArray(item.fnbList)) {
-                    item.fnbList.forEach(function(fItem) {
-                        var namaMenu = (fItem.name || "Menu Cafe").toUpperCase();
-                        var hargaMenu = parseInt(fItem.price) || 0;
-                        if (!cafeSalesMap[namaMenu]) {
-                            cafeSalesMap[namaMenu] = { qty: 0, total: 0 };
+                        if (!itemTotals[name]) {
+                            itemTotals[name] = { qty: 0, totalIncome: 0 };
                         }
-                        cafeSalesMap[namaMenu].qty += 1;
-                        cafeSalesMap[namaMenu].total += hargaMenu;
-                        totalCafeRevenue += hargaMenu;
+                        itemTotals[name].qty += qty;
+                        itemTotals[name].totalIncome += price;
                     });
                 }
-
-                var isOfflinePending = key.indexOf('local_') === 0;
-                var layananTxt = item.table === "CAFE" ? "🛒 Cafe" : "🎱 Meja " + item.table;
-                if (isOfflinePending) layananTxt += " <small style='color:#facc15;'>(Lokal)</small>";
-
-                var deleteBtn = currentUserRole === 'owner' 
-                    ? '<button style="background:#ef4444; color:white; border:none; padding:4px 6px; border-radius:4px; cursor:pointer; font-size:0.75rem;" onclick="deleteTransaction(\'' + key + '\')">Hapus</button>' 
-                    : '';
-
-                tbody.innerHTML += 
-                    '<tr>' +
-                        '<td>' + (item.time || '-') + '</td>' +
-                        '<td>' + layananTxt + '</td>' +
-                        '<td style="text-transform:uppercase;">' + (item.customer || '-') + '</td>' +
-                        '<td>' + (item.method || '-') + '</td>' +
-                        '<td>' + formatRupiah(item.total || 0) + '</td>' +
-                        '<td style="display:flex; gap:4px;">' +
-                            '<button style="background:#0284c7; color:white; border:none; padding:4px 6px; border-radius:4px; cursor:pointer; font-size:0.75rem;" onclick="previewTransaction(\'' + key + '\')">👁️</button>' +
-                            '<button style="background:#3b82f6; color:white; border:none; padding:4px 6px; border-radius:4px; cursor:pointer; font-size:0.75rem;" onclick="reprintTransaction(\'' + key + '\')">🖨️</button>' +
-                            deleteBtn +
-                        '</td>' +
-                    '</tr>';
             });
 
-            document.getElementById('historyTotalCount').innerText = totalCount;
-            document.getElementById('historyTotalAmount').innerText = formatRupiah(totalAmount);
+            var keys = Object.keys(itemTotals);
+            if (keys.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; padding:10px; color:#888;">Belum ada pesanan cafe terjual pada tanggal ini</td></tr>';
+                return;
+            }
 
-            if (cafeTbody) {
-                var menuKeys = Object.keys(cafeSalesMap);
-                if (menuKeys.length === 0) {
-                    cafeTbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#94a3b8;">Belum ada penjualan cafe pada tanggal ini.</td></tr>';
-                } else {
-                    menuKeys.sort().forEach(function(mName) {
-                        var data = cafeSalesMap[mName];
-                        cafeTbody.innerHTML += 
-                            '<tr>' +
-                                '<td>' + mName + '</td>' +
-                                '<td style="text-align:center;"><b>' + data.qty + '</b></td>' +
-                                '<td style="text-align:right; color:#4ade80;">' + formatRupiah(data.total) + '</td>' +
-                            '</tr>';
-                    });
-                    cafeTbody.innerHTML += 
-                        '<tr style="background:#0f172a; font-weight:bold;">' +
-                            '<td colspan="2" style="color:#facc15;">TOTAL OMSET CAFE TANGGAL INI</td>' +
-                            '<td style="text-align:right; color:#facc15;">' + formatRupiah(totalCafeRevenue) + '</td>' +
-                        '</tr>';
+            keys.forEach(function(itemName) {
+                var data = itemTotals[itemName];
+                var tr = document.createElement('tr');
+                tr.innerHTML = 
+                    '<td><b>' + itemName + '</b></td>' +
+                    '<td style="text-align:center; font-weight:bold; color:#facc15;">' + data.qty + ' Pcs</td>' +
+                    '<td style="text-align:right; font-weight:bold; color:var(--price-color);">' + formatRupiah(data.totalIncome) + '</td>';
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderHistoryTable() {
+            var tbody = document.getElementById('historyTableBody'); 
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            
+            var filterVal = document.getElementById('historyDateFilter').value;
+            var targetOpDate = filterVal ? new Date(filterVal).toLocaleDateString('id-ID') : getOperationalDate(new Date());
+
+            var keys = Object.keys(dailyHistoryRaw); 
+            var count = 0;
+            var grandTotalAmount = 0;
+
+            keys.reverse().forEach(function(key) {
+                var item = dailyHistoryRaw[key];
+                var itemOpDate = item.opDate || item.date;
+                if (itemOpDate === targetOpDate) {
+                    count++;
+                    grandTotalAmount += (item.total || 0);
+
+                    var tr = document.createElement('tr');
+                    var deleteBtn = (currentUserRole === 'owner') ? '<button style="background:#ef4444; color:white; border:none; padding:4px 8px; border-radius:4px; cursor:pointer;" onclick="deleteHistoryItem(\'' + key + '\')">🗑️</button>' : '';
+                    var methodTxt = item.method;
+                    if (item.method === 'Split') {
+                        methodTxt = 'Split (T:' + formatRupiah(item.cashPaid || 0) + ' | Q:' + formatRupiah(item.qrisPaid || 0) + ')';
+                    }
+                    tr.innerHTML = 
+                        '<td>' + (item.time || '-') + '</td>' +
+                        '<td>' + (item.table === 'CAFE' ? '🛒 CAFE' : 'Meja ' + item.table) + '</td>' +
+                        '<td>' + (item.customer || '-') + '</td>' +
+                        '<td><b>' + methodTxt + '</b></td>' +
+                        '<td style="font-weight:bold; color:var(--price-color);">' + formatRupiah(item.total || 0) + '</td>' +
+                        '<td>' +
+                            '<button style="background:#0284c7; color:white; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; margin-right:4px;" onclick="showPreviewTrx(\'' + key + '\')">👁️</button>' +
+                            '<button style="background:#8b5cf6; color:white; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; margin-right:4px;" onclick="reprintHistory(\'' + key + '\')">🖨️</button>' + 
+                            deleteBtn + 
+                        '</td>';
+                    tbody.appendChild(tr);
                 }
+            });
+
+            if (count === 0) { 
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#94a3b8;">Tidak ada riwayat transaksi pada tanggal ini</td></tr>'; 
+            }
+
+            var totalCountEl = document.getElementById('historyTotalCount');
+            var totalAmountEl = document.getElementById('historyTotalAmount');
+            if (totalCountEl) totalCountEl.innerText = count;
+            if (totalAmountEl) totalAmountEl.innerText = formatRupiah(grandTotalAmount);
+
+            renderCafeSummary();
+        }
+
+        function closeHistoryModal() { document.getElementById('historyModal').style.display = 'none'; }
+
+        function deleteHistoryItem(key) {
+            var passInput = prompt("🔒 Keamanan Owner: Masukkan Password Owner untuk menghapus transaksi ini:");
+            if (passInput === "9999") {
+                delete dailyHistoryRaw[key];
+                saveToLocalCache(LOCAL_KEYS.history, dailyHistoryRaw);
+                renderHistoryTable();
+                if (db && isCloudConnected && !key.startsWith('local_')) {
+                    db.ref('history/' + key).remove();
+                }
+                alert("✅ Transaksi berhasil dihapus.");
+            } else if (passInput !== null) {
+                alert("❌ Password Owner salah! Penghapusan dibatalkan.");
             }
         }
 
-        // ============================================================
-        // FITUR REKAP BULANAN & EXPORT PDF A4
-        // ============================================================
+        function reprintHistory(key) {
+            if (dailyHistoryRaw[key]) { printReceiptFromObj(dailyHistoryRaw[key]); }
+        }
+
+        function printReceiptFromObj(item) {
+            applyBizProfileUI();
+            var dateStr = (item.date || '-') + ' ' + (item.time || '-');
+            document.getElementById('recDate').innerText = dateStr;
+            document.getElementById('recId').innerText = 'TRX-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('recCustomer').innerText = (item.customer || "PELANGGAN").toUpperCase();
+            document.getElementById('recTable').innerText = item.table === 'CAFE' ? "Pesanan Cafe" : "Sewa Meja " + item.table;
+            document.getElementById('recDuration').innerText = item.table === 'CAFE' ? "-" : (item.duration || 0) + " Min";
+            document.getElementById('recTablePrice').innerText = formatRupiah(item.tablePrice || 0);
+
+            var methodEl = document.getElementById('recMethod');
+            if (item.method === 'Split') {
+                methodEl.innerHTML = 'Split Bill<br><small style="font-size:10px;">(Tunai: ' + formatRupiah(item.cashPaid || 0) + ' | QRIS: ' + formatRupiah(item.qrisPaid || 0) + ')</small>';
+            } else { methodEl.innerText = item.method || "Tunai"; }
+
+            var recFnbListEl = document.getElementById('recFnbList'); recFnbListEl.innerHTML = '';
+            if (item.fnbList && Array.isArray(item.fnbList)) {
+                item.fnbList.forEach(function(f) {
+                    var line = document.createElement('div'); line.className = 'receipt-line';
+                    line.innerHTML = '<span>' + f.name + '</span><span>' + formatRupiah(f.price) + '</span>';
+                    recFnbListEl.appendChild(line);
+                });
+            }
+            document.getElementById('recTotal').innerText = formatRupiah(item.total || 0);
+            window.print();
+        }
+
+        function sendWaReport() {
+            var filterVal = document.getElementById('historyDateFilter').value;
+            var currentOpDate = filterVal ? new Date(filterVal).toLocaleDateString('id-ID') : getOperationalDate(new Date());
+
+            var totalOmset = 0; var totalSewa = 0; var totalFnb = 0;
+            var totalTunai = 0; var totalQris = 0; var transactionCount = 0;
+
+            Object.values(dailyHistoryRaw).forEach(function(item) {
+                var itemOpDate = item.opDate || item.date;
+                if (itemOpDate === currentOpDate) {
+                    totalOmset += item.total || 0;
+                    totalSewa += item.tablePrice || 0;
+                    totalFnb += item.fnbPrice || 0;
+
+                    if (item.method === 'Split') {
+                        totalTunai += item.cashPaid || 0;
+                        totalQris += item.qrisPaid || 0;
+                    } else if (item.method === 'QRIS') { totalQris += item.total || 0; } 
+                    else { totalTunai += item.total || 0; }
+                    transactionCount++;
+                }
+            });
+
+            var message = "📊 *LAPORAN SHIFT " + bizProfile.name.toUpperCase() + "*\n";
+            message += "📅 Tanggal Operasional: " + currentOpDate + "\n__________________________________\n\n";
+            message += "📈 Total Transaksi: " + transactionCount + " Sesi\n";
+            message += "🎱 Sewa Meja: " + formatRupiah(totalSewa) + "\n";
+            message += "☕ Pesanan Cafe: " + formatRupiah(totalFnb) + "\n__________________________________\n";
+            message += "💵 *Tunai:* " + formatRupiah(totalTunai) + "\n";
+            message += "📱 *QRIS:* " + formatRupiah(totalQris) + "\n__________________________________\n";
+            message += "💰 *TOTAL OMSET SHIFT: " + formatRupiah(totalOmset) + "*\n\n";
+            message += "_Laporan dikirim otomatis dari Sistem Kasir._";
+
+            var cleanPhone = bizProfile.phone.replace(/\D/g, '');
+            if (cleanPhone.startsWith('0')) cleanPhone = '62' + cleanPhone.substring(1);
+            window.open("https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent(message), '_blank');
+        }
+
+        // --- FITUR TAMBAHAN: REKAP BULANAN & EXPORT PDF ---
+        function normalizeOpDateToIso(rawStr) {
+            if (!rawStr) return "";
+            if (rawStr.indexOf('-') === 4) return rawStr.slice(0, 10);
+            var parts = rawStr.split('/');
+            if (parts.length === 3) {
+                return parts[2] + '-' + String(parts[1]).padStart(2, '0') + '-' + String(parts[0]).padStart(2, '0');
+            }
+            return "";
+        }
+
         function getMonthlyRecapData(monthPrefix) {
             var dailyMap = {};
-            var summary = {
-                monthPrefix: monthPrefix,
-                sesi: 0,
-                meja: 0,
-                cafe: 0,
-                tunai: 0,
-                qris: 0,
-                total: 0,
-                days: []
-            };
+            var summary = { monthPrefix: monthPrefix, sesi: 0, meja: 0, cafe: 0, tunai: 0, qris: 0, total: 0, days: [] };
 
             Object.keys(dailyHistoryRaw).forEach(function(key) {
                 var item = dailyHistoryRaw[key];
                 if (!item || item.isSpecialBonus) return;
 
-                var itemOpDate = getRecordOpDate(item);
-                if (!itemOpDate || itemOpDate.indexOf(monthPrefix) !== 0) return;
+                var isoDate = normalizeOpDateToIso(item.opDate || item.date);
+                if (!isoDate || isoDate.indexOf(monthPrefix) !== 0) return;
 
                 var tPrice = parseInt(item.tablePrice) || 0;
                 var fPrice = parseInt(item.fnbPrice) || 0;
                 var tot = parseInt(item.total) || (tPrice + fPrice);
 
-                var cPaid = 0;
-                var qPaid = 0;
+                var cPaid = 0, qPaid = 0;
                 if (item.method === 'Split') {
                     cPaid = parseInt(item.cashPaid) || 0;
                     qPaid = parseInt(item.qrisPaid) || 0;
@@ -2329,24 +2426,16 @@
                     cPaid = tot;
                 }
 
-                if (!dailyMap[itemOpDate]) {
-                    dailyMap[itemOpDate] = {
-                        opDate: itemOpDate,
-                        sesi: 0,
-                        meja: 0,
-                        cafe: 0,
-                        tunai: 0,
-                        qris: 0,
-                        total: 0
-                    };
+                if (!dailyMap[isoDate]) {
+                    dailyMap[isoDate] = { opDate: isoDate, sesi: 0, meja: 0, cafe: 0, tunai: 0, qris: 0, total: 0 };
                 }
 
-                dailyMap[itemOpDate].sesi += 1;
-                dailyMap[itemOpDate].meja += tPrice;
-                dailyMap[itemOpDate].cafe += fPrice;
-                dailyMap[itemOpDate].tunai += cPaid;
-                dailyMap[itemOpDate].qris += qPaid;
-                dailyMap[itemOpDate].total += tot;
+                dailyMap[isoDate].sesi += 1;
+                dailyMap[isoDate].meja += tPrice;
+                dailyMap[isoDate].cafe += fPrice;
+                dailyMap[isoDate].tunai += cPaid;
+                dailyMap[isoDate].qris += qPaid;
+                dailyMap[isoDate].total += tot;
 
                 summary.sesi += 1;
                 summary.meja += tPrice;
@@ -2356,30 +2445,23 @@
                 summary.total += tot;
             });
 
-            var sortedDates = Object.keys(dailyMap).sort();
-            sortedDates.forEach(function(dKey) {
+            Object.keys(dailyMap).sort().forEach(function(dKey) {
                 summary.days.push(dailyMap[dKey]);
             });
-
             return summary;
         }
 
         function formatMonthLabelIndo(monthPrefix) {
-            if (!monthPrefix || monthPrefix.length < 7) return monthPrefix;
             var parts = monthPrefix.split('-');
-            var monthNames = [
-                "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-                "Juli", "Agustus", "September", "Oktober", "November", "Desember"
-            ];
-            var mIdx = parseInt(parts[1], 10) - 1;
-            return (monthNames[mIdx] || parts[1]) + " " + parts[0];
+            var monthNames = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+            return (monthNames[parseInt(parts[1], 10) - 1] || parts[1]) + " " + parts[0];
         }
 
         function openMonthlyRecapModal() {
             var monthInput = document.getElementById('monthlyRecapMonthInput');
             if (!monthInput.value) {
-                var currentOpDate = getOperationalDate(new Date());
-                monthInput.value = currentOpDate.slice(0, 7);
+                var nowIso = normalizeOpDateToIso(getOperationalDate(new Date()));
+                monthInput.value = nowIso.slice(0, 7);
             }
             renderMonthlyRecap();
             document.getElementById('monthlyRecapModal').style.display = 'flex';
@@ -2404,16 +2486,15 @@
             tbody.innerHTML = '';
 
             if (recap.days.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#94a3b8; padding:14px;">Belum ada transaksi tercatat pada bulan ' + formatMonthLabelIndo(monthPrefix) + '.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#94a3b8; padding:14px;">Belum ada transaksi pada bulan ' + formatMonthLabelIndo(monthPrefix) + '.</td></tr>';
                 return;
             }
 
             recap.days.forEach(function(day) {
-                var dParts = day.opDate.split('-');
-                var tglDisplay = dParts[2] + '/' + dParts[1] + '/' + dParts[0];
+                var p = day.opDate.split('-');
                 tbody.innerHTML +=
                     '<tr>' +
-                        '<td><b>' + tglDisplay + '</b></td>' +
+                        '<td><b>' + p[2] + '/' + p[1] + '/' + p[0] + '</b></td>' +
                         '<td style="text-align:center;">' + day.sesi + '</td>' +
                         '<td style="text-align:right;">' + formatRupiah(day.meja) + '</td>' +
                         '<td style="text-align:right;">' + formatRupiah(day.cafe) + '</td>' +
@@ -2437,27 +2518,21 @@
 
         function exportMonthlyRecapPdf() {
             if (!window.jspdf || !window.jspdf.jsPDF) {
-                alert("⚠️ Library PDF belum termuat (pastikan perangkat terhubung internet saat memuat halaman).");
+                alert("⚠️ Library PDF belum termuat, pastikan internet aktif lalu refresh halaman.");
                 return;
             }
-
             var monthPrefix = document.getElementById('monthlyRecapMonthInput').value;
-            if (!monthPrefix) return;
-
             var recap = getMonthlyRecapData(monthPrefix);
             if (recap.days.length === 0) {
-                alert("Tidak ada data transaksi pada bulan " + formatMonthLabelIndo(monthPrefix) + " untuk di-export!");
+                alert("Tidak ada data transaksi pada bulan " + formatMonthLabelIndo(monthPrefix) + "!");
                 return;
             }
 
-            var jsPDF = window.jspdf.jsPDF;
-            var doc = new jsPDF('p', 'mm', 'a4');
+            var doc = new window.jspdf.jsPDF('p', 'mm', 'a4');
             var periodeLabel = formatMonthLabelIndo(monthPrefix);
 
-            // Header Kop Laporan
             doc.setFillColor(15, 23, 42);
             doc.rect(0, 0, 210, 32, 'F');
-
             doc.setTextColor(56, 189, 248);
             doc.setFontSize(16);
             doc.setFont(undefined, 'bold');
@@ -2473,7 +2548,6 @@
             doc.setFont(undefined, 'bold');
             doc.text("LAPORAN REKAP OMSET BULANAN: " + periodeLabel.toUpperCase(), 14, 27);
 
-            // Box Ringkasan
             doc.setTextColor(15, 23, 42);
             doc.setFillColor(241, 245, 249);
             doc.roundedRect(14, 37, 182, 24, 2, 2, 'F');
@@ -2490,37 +2564,16 @@
             doc.setFontSize(10);
             doc.text("GRAND TOTAL OMSET    : " + formatRupiah(recap.total), 110, 56);
 
-            // Tabel Rincian Harian
-            var tableRows = recap.days.map(function(day, idx) {
-                var dParts = day.opDate.split('-');
-                var tglStr = dParts[2] + '/' + dParts[1] + '/' + dParts[0];
-                return [
-                    idx + 1,
-                    tglStr,
-                    day.sesi,
-                    formatRupiah(day.meja),
-                    formatRupiah(day.cafe),
-                    formatRupiah(day.tunai),
-                    formatRupiah(day.qris),
-                    formatRupiah(day.total)
-                ];
+            var rows = recap.days.map(function(day, idx) {
+                var p = day.opDate.split('-');
+                return [idx + 1, p[2] + '/' + p[1] + '/' + p[0], day.sesi, formatRupiah(day.meja), formatRupiah(day.cafe), formatRupiah(day.tunai), formatRupiah(day.qris), formatRupiah(day.total)];
             });
-
-            tableRows.push([
-                "",
-                "TOTAL BULANAN",
-                recap.sesi,
-                formatRupiah(recap.meja),
-                formatRupiah(recap.cafe),
-                formatRupiah(recap.tunai),
-                formatRupiah(recap.qris),
-                formatRupiah(recap.total)
-            ]);
+            rows.push(["", "TOTAL BULANAN", recap.sesi, formatRupiah(recap.meja), formatRupiah(recap.cafe), formatRupiah(recap.tunai), formatRupiah(recap.qris), formatRupiah(recap.total)]);
 
             doc.autoTable({
                 startY: 66,
                 head: [['No', 'Tanggal Op.', 'Sesi', 'Sewa Meja', 'Cafe', 'Tunai', 'QRIS', 'Total Harian']],
-                body: tableRows,
+                body: rows,
                 theme: 'grid',
                 styles: { fontSize: 8, cellPadding: 2.5, textColor: [15, 23, 42] },
                 headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255], fontStyle: 'bold', halign: 'center' },
@@ -2528,25 +2581,10 @@
                     0: { halign: 'center', cellWidth: 10 },
                     1: { halign: 'center', cellWidth: 24 },
                     2: { halign: 'center', cellWidth: 14 },
-                    3: { halign: 'right' },
-                    4: { halign: 'right' },
-                    5: { halign: 'right' },
-                    6: { halign: 'right' },
+                    3: { halign: 'right' }, 4: { halign: 'right' }, 5: { halign: 'right' }, 6: { halign: 'right' },
                     7: { halign: 'right', fontStyle: 'bold' }
-                },
-                didParseCell: function(data) {
-                    if (data.row.index === tableRows.length - 1) {
-                        data.cell.styles.fillColor = [226, 232, 240];
-                        data.cell.styles.fontStyle = 'bold';
-                    }
                 }
             });
-
-            var finalY = doc.lastAutoTable.finalY + 10;
-            doc.setFontSize(8);
-            doc.setTextColor(100, 116, 139);
-            doc.setFont(undefined, 'normal');
-            doc.text("Dicetak otomatis dari Sistem Kasir " + (bizProfile.name || "R21 POOL & CAFE") + " pada " + new Date().toLocaleString('id-ID'), 14, finalY);
 
             var cleanBiz = (bizProfile.name || "R21_Pool_Cafe").replace(/[^a-zA-Z0-9]/g, "_");
             doc.save("Rekap_Bulanan_" + cleanBiz + "_" + monthPrefix + ".pdf");
@@ -2554,252 +2592,183 @@
 
         function sendMonthlyWaReport() {
             var monthPrefix = document.getElementById('monthlyRecapMonthInput').value;
-            if (!monthPrefix) return;
-
             var recap = getMonthlyRecapData(monthPrefix);
-            var periodeLabel = formatMonthLabelIndo(monthPrefix);
-
-            var teks = "*LAPORAN OMSET BULANAN - " + bizProfile.name + "*\n";
-            teks += "Periode: " + periodeLabel + "\n";
-            teks += "----------------------------------\n";
-            teks += "• Total Transaksi: " + recap.sesi + " Sesi\n";
-            teks += "• Omset Sewa Meja: " + formatRupiah(recap.meja) + "\n";
-            teks += "• Omset Cafe: " + formatRupiah(recap.cafe) + "\n";
-            teks += "----------------------------------\n";
-            teks += "• Total Tunai (Cash): " + formatRupiah(recap.tunai) + "\n";
-            teks += "• Total QRIS: " + formatRupiah(recap.qris) + "\n";
-            teks += "*GRAND TOTAL OMSET: " + formatRupiah(recap.total) + "*\n";
-            teks += "----------------------------------\n";
-            teks += "Rincian Harian:\n";
-
+            var teks = "📊 *LAPORAN OMSET BULANAN - " + bizProfile.name.toUpperCase() + "*\n";
+            teks += "📅 Periode: " + formatMonthLabelIndo(monthPrefix) + "\n__________________________________\n\n";
+            teks += "📈 Total Transaksi: " + recap.sesi + " Sesi\n";
+            teks += "🎱 Omset Sewa Meja: " + formatRupiah(recap.meja) + "\n";
+            teks += "☕ Omset Cafe: " + formatRupiah(recap.cafe) + "\n__________________________________\n";
+            teks += "💵 *Total Tunai (Cash):* " + formatRupiah(recap.tunai) + "\n";
+            teks += "📱 *Total QRIS:* " + formatRupiah(recap.qris) + "\n__________________________________\n";
+            teks += "💰 *GRAND TOTAL OMSET: " + formatRupiah(recap.total) + "*\n\n";
+            teks += "*Rincian Harian:*\n";
             recap.days.forEach(function(day) {
-                var dParts = day.opDate.split('-');
-                teks += "- " + dParts[2] + "/" + dParts[1] + ": " + formatRupiah(day.total) + " (Tunai: " + formatRupiah(day.tunai) + " | QRIS: " + formatRupiah(day.qris) + ")\n";
+                var p = day.opDate.split('-');
+                teks += "• " + p[2] + "/" + p[1] + ": " + formatRupiah(day.total) + " (Tunai: " + formatRupiah(day.tunai) + " | QRIS: " + formatRupiah(day.qris) + ")\n";
             });
-
-            window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(teks), '_blank');
+            var cleanPhone = bizProfile.phone.replace(/\D/g, '');
+            if (cleanPhone.startsWith('0')) cleanPhone = '62' + cleanPhone.substring(1);
+            window.open("https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent(teks), '_blank');
         }
-        // ============================================================
-
-        function previewTransaction(key) {
-            var item = dailyHistoryRaw[key];
-            if (!item) return;
-
-            var html = '<div style="display:flex; justify-content:space-between;"><span>Tanggal:</span><b>' + (item.date || '-') + ' (' + (item.time || '-') + ')</b></div>';
-            html += '<div style="display:flex; justify-content:space-between;"><span>Layanan:</span><b>' + (item.table === "CAFE" ? "CAFE (NON-MEJA)" : "MEJA " + item.table) + '</b></div>';
-            html += '<div style="display:flex; justify-content:space-between;"><span>Pelanggan:</span><b style="color:#facc15;">' + (item.customer || '-') + '</b></div>';
-            if (item.note) {
-                html += '<div style="display:flex; justify-content:space-between;"><span>Catatan:</span><b style="color:#38bdf8;">' + item.note + '</b></div>';
-            }
-            html += '<hr style="border-color:#334155; margin:8px 0;">';
-
-            if (item.table !== "CAFE") {
-                html += '<div style="display:flex; justify-content:space-between;"><span>Sewa Meja (' + item.duration + ' Min):</span><span>' + formatRupiah(item.tablePrice || 0) + '</span></div>';
-            }
-
-            if (item.fnbList && item.fnbList.length > 0) {
-                html += '<div style="margin-top:6px; color:#cbd5e1; font-weight:bold;">Pesanan Cafe:</div>';
-                item.fnbList.forEach(function(f) {
-                    html += '<div style="display:flex; justify-content:space-between; padding-left:10px; font-size:0.8rem;"><span>• ' + f.name + '</span><span>' + formatRupiah(f.price) + '</span></div>';
-                });
-            }
-
-            html += '<hr style="border-color:#334155; margin:8px 0;">';
-            html += '<div style="display:flex; justify-content:space-between; font-size:1rem; color:#4ade80;"><b>TOTAL BAYAR:</b><b>' + formatRupiah(item.total || 0) + '</b></div>';
-            
-            var methodDetail = item.method || '-';
-            if (item.method === 'Split') {
-                methodDetail += ' (Cash: ' + formatRupiah(item.cashPaid || 0) + ' | QRIS: ' + formatRupiah(item.qrisPaid || 0) + ')';
-            }
-            html += '<div style="display:flex; justify-content:space-between; margin-top:4px; font-size:0.8rem; color:#94a3b8;"><span>Metode Pembayaran:</span><span>' + methodDetail + '</span></div>';
-
-            document.getElementById('previewTrxBody').innerHTML = html;
-            document.getElementById('previewTrxModal').style.display = 'flex';
-        }
-        function closePreviewTrxModal() { document.getElementById('previewTrxModal').style.display = 'none'; }
-
-        function deleteTransaction(key) {
-            if (confirm("Hapus transaksi ini dari laporan?")) {
-                delete dailyHistoryRaw[key];
-                saveToLocalCache(LOCAL_KEYS.history, dailyHistoryRaw);
-                if (db && isCloudConnected && key.indexOf('local_') !== 0) {
-                    db.ref('history/' + key).remove();
-                }
-                renderHistoryTable();
-            }
-        }
-
-        function sendWaReport() {
-            var filterVal = document.getElementById('historyDateFilter').value || getOperationalDate(new Date());
-            var totalBiliar = 0; var totalCafe = 0; var totalTunai = 0; var totalQris = 0; var jumlahSesi = 0;
-
-            Object.keys(dailyHistoryRaw).forEach(function(key) {
-                var item = dailyHistoryRaw[key];
-                if (item.isSpecialBonus) return;
-                var itemOpDate = getRecordOpDate(item);
-                if (itemOpDate && itemOpDate !== filterVal) return;
-
-                jumlahSesi++;
-                totalBiliar += (parseInt(item.tablePrice) || 0);
-                totalCafe += (parseInt(item.fnbPrice) || 0);
-                if (item.method === 'Split') { totalTunai += (parseInt(item.cashPaid) || 0); totalQris += (parseInt(item.qrisPaid) || 0); } 
-                else if (item.method === 'QRIS') { totalQris += (parseInt(item.total) || 0); } 
-                else { totalTunai += (parseInt(item.total) || 0); }
-            });
-
-            var grandTotal = totalBiliar + totalCafe;
-            var teks = "*LAPORAN OMSET - " + bizProfile.name + "*\n";
-            teks += "Tgl Operasional: " + filterVal + "\n";
-            teks += "----------------------------------\n";
-            teks += "• Total Transaksi: " + jumlahSesi + " Sesi\n";
-            teks += "• Omset Sewa Meja: " + formatRupiah(totalBiliar) + "\n";
-            teks += "• Omset Cafe: " + formatRupiah(totalCafe) + "\n";
-            teks += "----------------------------------\n";
-            teks += "• Tunai (Cash): " + formatRupiah(totalTunai) + "\n";
-            teks += "• QRIS: " + formatRupiah(totalQris) + "\n";
-            teks += "*GRAND TOTAL: " + formatRupiah(grandTotal) + "*\n";
-            window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(teks), '_blank');
-        }
-
-        function reprintTransaction(key) {
-            var item = dailyHistoryRaw[key];
-            if (!item) return;
-            document.getElementById('recDate').innerText = (item.date || '-') + " " + (item.time || '-');
-            document.getElementById('recId').innerText = "INV-" + key.slice(-5).toUpperCase();
-            document.getElementById('recCustomer').innerText = item.customer || '-';
-            document.getElementById('recTable').innerText = item.table === "CAFE" ? "Pembelian Cafe" : "Sewa Meja " + item.table;
-            document.getElementById('recDuration').innerText = item.table === "CAFE" ? "-" : item.duration + " Menit";
-            document.getElementById('recTablePrice').innerText = formatRupiah(item.tablePrice || 0);
-            var recFnb = document.getElementById('recFnbList');
-            recFnb.innerHTML = '';
-            if (item.fnbList && Array.isArray(item.fnbList)) {
-                item.fnbList.forEach(function(f) { recFnb.innerHTML += '<div class="receipt-line"><span>' + f.name + '</span><span>' + formatRupiah(f.price) + '</span></div>'; });
-            }
-            document.getElementById('recTotal').innerText = formatRupiah(item.total || 0);
-            document.getElementById('recMethod').innerText = item.method || '-';
-            setTimeout(function() { window.print(); }, 300);
-        }
+        // -------------------------------------------------
 
         function setMode(mode) {
             currentMode = mode;
             localStorage.setItem('biliard_mode', mode);
-            
-            var selectDrop = document.getElementById('modeSelectDropdown');
-            if (selectDrop) selectDrop.value = mode;
 
             document.body.classList.remove('tv-mode', 'landscape-mode');
-            if (mode === 'tv') { document.body.classList.add('tv-mode'); } 
-            else if (mode === 'landscape') { document.body.classList.add('landscape-mode'); }
+            var dropdown = document.getElementById('modeSelectDropdown');
+            if (dropdown) dropdown.value = mode;
 
-            if (mode === 'tv') { document.getElementById('loginModal').style.display = 'none'; } 
-            else if (!currentUserRole) { document.getElementById('loginModal').style.display = 'flex'; }
-            renderTables();
+            if (mode === 'tv') {
+                document.body.classList.add('tv-mode');
+                document.getElementById('loginModal').style.display = 'none';
+            } else if (mode === 'landscape') {
+                document.body.classList.add('landscape-mode');
+                if (!currentUserRole) { document.getElementById('loginModal').style.display = 'flex'; }
+            } else {
+                if (!currentUserRole) { document.getElementById('loginModal').style.display = 'flex'; }
+            }
         }
 
-        function initApp() {
-            updateRealtimeClock();
+        function forceRebindFirebase() {
+            if (db && isCloudConnected) {
+                if (localStorage.getItem(LOCAL_KEYS.dirtyTables) === '1') {
+                    flushOfflineQueue();
+                    return;
+                }
+                db.ref('tables').once('value').then(function(snap) {
+                    var data = snap.val();
+                    if (data) { 
+                        tablesData = data; 
+                        saveToLocalCache(LOCAL_KEYS.tables, tablesData);
+                        renderTables(); 
+                    }
+                });
+            }
+        }
+
+        document.addEventListener('visibilitychange', function() {
+            if (document.visibilityState === 'visible') { forceRebindFirebase(); }
+        });
+
+        window.addEventListener('focus', function() { forceRebindFirebase(); });
+
+        function init() {
+            setMode(currentMode);
             applyBizProfileUI();
             updateRelayBadge();
-            setMode(currentMode);
 
-            if (!navigator.onLine) {
-                updateConnectionBadgeUI(false);
+            if (currentUserRole && currentMode !== 'tv') {
+                document.getElementById('loginModal').style.display = 'none';
+                applyUserRolePermissions();
+            } else if (currentMode !== 'tv') {
+                document.getElementById('loginModal').style.display = 'flex';
             }
 
-            if (currentMode !== 'tv') {
-                if (!currentUserRole) { document.getElementById('loginModal').style.display = 'flex'; } 
-                else { document.getElementById('loginModal').style.display = 'none'; applyUserRolePermissions(); }
-            }
+            renderTables();
+            setInterval(updateTimers, 1000);
 
             if (db) {
-                try {
-                    db.ref('.info/connected').on('value', function(snap) {
-                        var connected = snap.val() === true;
-                        updateConnectionBadgeUI(connected);
-                        if (connected) {
-                            flushOfflineQueue();
-                        }
-                    });
+                db.ref('.info/connected').on('value', function(snap) {
+                    var connected = snap.val() === true;
+                    updateConnectionBadgeUI(connected);
+                    if (connected) {
+                        flushOfflineQueue();
+                    }
+                });
 
-                    db.ref('bizProfile').on('value', function(s) {
-                        var data = s.val();
-                        if (data) { 
-                            bizProfile = data; 
-                            saveToLocalCache(LOCAL_KEYS.bizProfile, bizProfile);
-                            applyBizProfileUI(); 
-                        }
-                    });
+                db.ref('bizProfile').on('value', function(snap) {
+                    if (snap.val()) { 
+                        bizProfile = snap.val(); 
+                        saveToLocalCache(LOCAL_KEYS.bizProfile, bizProfile);
+                        applyBizProfileUI(); 
+                    }
+                });
 
-                    db.ref('currentIpRelay').on('value', function(s) {
-                        var val = s.val();
-                        if (val) { 
-                            currentIpRelay = val; 
-                            localStorage.setItem(LOCAL_KEYS.relayIp, val);
-                            updateRelayBadge(); 
-                        }
-                    });
+                db.ref('currentIpRelay').on('value', function(snap) {
+                    if (snap.val()) { 
+                        currentIpRelay = snap.val(); 
+                        localStorage.setItem(LOCAL_KEYS.relayIp, currentIpRelay);
+                        updateRelayBadge(); 
+                    }
+                });
 
-                    db.ref('staffs').on('value', function(s) {
-                        staffAccounts = s.val() || {};
-                        saveToLocalCache(LOCAL_KEYS.staffs, staffAccounts);
-                        if (document.getElementById('staffManagerModal').style.display === 'flex') renderStaffList();
-                    });
+                db.ref('staffs').on('value', function(snap) {
+                    staffAccounts = snap.val() || {};
+                    saveToLocalCache(LOCAL_KEYS.staffs, staffAccounts);
+                    renderStaffList();
+                });
 
-                    db.ref('inventory').on('value', function(s) {
-                        if (localStorage.getItem(LOCAL_KEYS.dirtyInventory) === '1') return;
-                        inventoryData = s.val() || {};
+                db.ref('inventory').on('value', function(snap) {
+                    if (localStorage.getItem(LOCAL_KEYS.dirtyInventory) !== '1') {
+                        inventoryData = snap.val() || {};
                         saveToLocalCache(LOCAL_KEYS.inventory, inventoryData);
-                        if (document.getElementById('inventoryModal').style.display === 'flex') renderInventoryList();
-                    });
+                        renderInventoryList();
+                        populateStockDropdowns();
+                    }
+                });
 
-                    db.ref('tables').on('value', function(snapshot) {
-                        if (localStorage.getItem(LOCAL_KEYS.dirtyTables) === '1') return;
-                        var data = snapshot.val();
+                db.ref('tables').on('value', function(snap) {
+                    if (localStorage.getItem(LOCAL_KEYS.dirtyTables) !== '1') {
+                        var data = snap.val();
                         if (data) { 
                             tablesData = data; 
                             saveToLocalCache(LOCAL_KEYS.tables, tablesData);
-                        } 
-                        else { syncTablesData(); }
-                        updateTimers();
-                    });
-
-                    db.ref('history').on('value', function(snapshot) {
-                        var cloudHistory = snapshot.val() || {};
-                        var pendingQueue = loadFromLocalCache(LOCAL_KEYS.pendingHistory, []);
-                        pendingQueue.forEach(function(entry) {
-                            cloudHistory[entry.tempKey] = entry.data;
-                        });
-                        dailyHistoryRaw = cloudHistory;
-                        saveToLocalCache(LOCAL_KEYS.history, dailyHistoryRaw);
-                        if (document.getElementById('historyModal').style.display === 'flex') {
-                            renderHistoryTable();
+                            updateTimers(); 
                         }
-                        if (document.getElementById('monthlyRecapModal').style.display === 'flex') {
-                            renderMonthlyRecap();
-                        }
-                    });
+                    }
+                });
 
-                    db.ref('audioTrigger').on('value', function(snapshot) {
-                        if (snapshot.val() && (Date.now() - snapshot.val() < 3000)) {
+                db.ref('history').on('value', function(snap) {
+                    var remoteHist = snap.val() || {};
+                    var pending = loadFromLocalCache(LOCAL_KEYS.pendingHistory, []);
+                    pending.forEach(function(p) {
+                        remoteHist[p.tempKey] = p.data;
+                    });
+                    dailyHistoryRaw = remoteHist;
+                    saveToLocalCache(LOCAL_KEYS.history, dailyHistoryRaw);
+                    renderHistoryTable();
+                });
+
+                db.ref('audioTrigger').on('value', function(snap) {
+                    if (currentMode === 'tv' || currentMode === 'landscape') {
+                        var val = snap.val();
+                        if (val && val > Date.now() - 5000) {
                             if ('speechSynthesis' in window) {
                                 window.speechSynthesis.cancel();
-                                var pesan = new SpeechSynthesisUtterance("Pemberitahuan. Suara sistem R21 Pool and Cafe terhubung dengan baik.");
-                                pesan.lang = 'id-ID'; pesan.rate = 0.9;
-                                window.speechSynthesis.speak(pesan);
+                                var msg = new SpeechSynthesisUtterance("Suara sistem terhubung.");
+                                msg.lang = 'id-ID'; window.speechSynthesis.speak(msg);
                             }
                         }
-                    });
-                } catch(e) {
-                    updateConnectionBadgeUI(false);
-                }
+                    }
+                });
             } else {
                 updateConnectionBadgeUI(false);
             }
-            
-            setInterval(updateTimers, 1000);
         }
 
-        window.onload = initApp;
+        init();
+
+        function mintaFullscreen() {
+            const el = document.documentElement;
+            if (el.requestFullscreen) {
+                el.requestFullscreen();
+            } else if (el.webkitRequestFullscreen) {
+                el.webkitRequestFullscreen();
+            }
+        }
+
+        document.addEventListener('click', function aktifkanFS() {
+            mintaFullscreen();
+            document.removeEventListener('click', aktifkanFS);
+        });
+
+        window.addEventListener("load", function() {
+            setTimeout(function() {
+                window.scrollTo(0, 1);
+            }, 100);
+        });
     </script>
 </body>
 </html>
