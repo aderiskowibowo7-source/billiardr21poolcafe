@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kasir & Timer Biliar R21 - FULL ONLINE & AUTO OFFLINE</title>
+    <title>Kasir & Timer Biliar R21 - FULL ONLINE MULTI-PERANGKAT</title>
     
     <script>
         window.firebaseAvailable = false;
     </script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js" onload="window.firebaseAvailable=true" onerror="console.log('Mode Offline Aktif - Firebase tidak terjangkau')"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js" onerror="console.log('Database Offline')"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" onerror="console.log('jsPDF offline')"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" onerror="console.log('AutoTable offline')"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js" onload="window.firebaseAvailable=true" onerror="console.log('Firebase SDK gagal dimuat')"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js" onerror="console.log('Database SDK gagal dimuat')"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" onerror="console.log('jsPDF gagal dimuat')"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" onerror="console.log('AutoTable gagal dimuat')"></script>
 
     <style>
         :root {
@@ -93,7 +93,7 @@
             transition: all 0.3s ease;
         }
         .status-badge.online { background: #065f46; color: #34d399; border: 1px solid #10b981; }
-        .status-badge.offline { background: #78350f; color: #fde047; border: 1px solid #f59e0b; }
+        .status-badge.offline { background: #991b1b; color: #fca5a5; border: 1px solid #ef4444; }
         .relay-status-badge {
             font-size: 0.75rem;
             padding: 4px 10px;
@@ -368,7 +368,7 @@
     <div class="realtime-clock-bar" id="realtimeClockDisplay">🕒 --:--:--</div>
     
     <div class="header-status-bar">
-        <div id="statusBadge" class="status-badge online">🌐 Mode Online (Cloud)</div>
+        <div id="statusBadge" class="status-badge">⏳ Menghubungkan ke Cloud...</div>
         <div id="relayStatusBadge" class="relay-status-badge">Relay IP: 192.168.1.20</div>
     </div>
     
@@ -385,7 +385,7 @@
     </div>
 
     <div class="grid-container" id="tablesGrid"></div>
-        <!-- MODAL POP-UP PILIH DURASI MEJA -->
+    <!-- MODAL POP-UP PILIH DURASI MEJA -->
     <div class="modal-overlay" id="durationModal">
         <div class="modal-content" style="max-width:380px;">
             <div class="modal-title" id="durationModalTitle">Mulai Meja X</div>
@@ -424,20 +424,20 @@
         </div>
     </div>
 
-    <!-- MODAL EDIT / POTONG DURASI JAM MAIN -->
+    <!-- MODAL EDIT / POTONG DURASI JAM MAIN & ALARM OPEN TABLE -->
     <div class="modal-overlay" id="reduceDurationModal">
         <div class="modal-content" style="max-width:360px;">
-            <div class="modal-title" id="reduceModalTitle">Potong Durasi Meja X</div>
-            <div style="font-size:0.8rem; color:#fca5a5; background:#451a1a; padding:8px; border-radius:6px; margin-bottom:10px;">
+            <div class="modal-title" id="reduceModalTitle">Edit Jam Meja X</div>
+            <div id="reduceModalDesc" style="font-size:0.8rem; color:#fca5a5; background:#451a1a; padding:8px; border-radius:6px; margin-bottom:10px;">
                 ⚠️ Kurangi durasi jika pelanggan batal/pulang awal. Waktu selesai dan biaya akan dihitung ulang secara otomatis.
             </div>
             <div class="form-group">
-                <label>Kurangi Durasi Waktu (Menit):</label>
-                <input type="number" id="reduceMinutesInput" value="30" step="30" min="30">
+                <label id="reduceModalLabel">Kurangi Durasi Waktu (Menit):</label>
+                <input type="number" id="reduceMinutesInput" value="30" step="30" min="0">
             </div>
             <div class="modal-footer">
                 <button style="background:#64748b; color:white;" onclick="closeReduceModal()">Batal</button>
-                <button style="background:#4f46e5; color:white;" onclick="confirmReduceDuration()">✂️ Potong Durasi</button>
+                <button id="reduceModalConfirmBtn" style="background:#4f46e5; color:white;" onclick="confirmReduceDuration()">✂️ Potong Durasi</button>
             </div>
         </div>
     </div>
@@ -556,6 +556,32 @@
             <div class="modal-footer">
                 <button style="background:#ef4444; color:white;" onclick="closeMoveTableModal()">Batal</button>
                 <button style="background:#8b5cf6; color:white;" onclick="confirmMoveTable()">Konfirmasi Pindah</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL UBAH METODE PEMBAYARAN DI RIWAYAT -->
+    <div class="modal-overlay" id="editHistoryPayModal" style="z-index: 120;">
+        <div class="modal-content" style="max-width:360px;">
+            <div class="modal-title">✏️ Ubah Metode Pembayaran</div>
+            <div id="editHistPayInfo" style="font-size:0.82rem; color:#cbd5e1; background:#0f172a; padding:8px; border-radius:6px; margin-bottom:10px;">-</div>
+            <div class="form-group">
+                <label>Pilih Metode Pembayaran Baru:</label>
+                <select id="editHistPayMethodSelect" onchange="toggleEditHistSplitInput()">
+                    <option value="Tunai">💵 Tunai (Cash)</option>
+                    <option value="QRIS">📱 QRIS</option>
+                    <option value="Split">🔀 Split Bill (Tunai + QRIS)</option>
+                </select>
+            </div>
+            <div id="editHistSplitInputs" style="display:none;" class="form-group">
+                <label>Nominal Tunai (Cash):</label>
+                <input type="number" id="editHistSplitCashInput" placeholder="0" oninput="calcEditHistSplitSisa()">
+                <label>Nominal QRIS (Otomatis Sisa):</label>
+                <input type="number" id="editHistSplitQrisInput" placeholder="0" readonly style="background:#1e293b; color:#38bdf8;">
+            </div>
+            <div class="modal-footer">
+                <button style="background:#64748b; color:white;" onclick="closeEditHistoryPayModal()">Batal</button>
+                <button style="background:#22c55e; color:white;" onclick="saveEditedHistoryPayment()">💾 Simpan Perubahan</button>
             </div>
         </div>
     </div>
@@ -831,7 +857,7 @@
             <p>-- <span id="printFooterBizName">R21 Pool & Cafe</span> --</p>
         </div>
     </div>
-            <script>
+    <script>
         var db = null;
         var isCloudConnected = false;
 
@@ -845,171 +871,65 @@
             } catch(e) { console.log("Firebase Connection Failed", e); }
         }
 
-        // --- SISTEM PENYIMPANAN LOKAL & SINKRONISASI OFFLINE ---
-        var LOCAL_KEYS = {
-            tables: 'r21_cache_tables',
-            history: 'r21_cache_history',
-            inventory: 'r21_cache_inventory',
-            staffs: 'r21_cache_staffs',
-            bizProfile: 'r21_cache_bizProfile',
-            relayIp: 'r21_cache_relayIp',
-            pendingHistory: 'r21_offline_pending_history',
-            dirtyTables: 'r21_offline_dirty_tables',
-            dirtyInventory: 'r21_offline_dirty_inventory'
-        };
-
-        function saveToLocalCache(key, data) {
-            try { localStorage.setItem(key, JSON.stringify(data)); } catch(e) {}
-        }
-
-        function loadFromLocalCache(key, fallback) {
-            try {
-                var raw = localStorage.getItem(key);
-                return raw ? JSON.parse(raw) : fallback;
-            } catch(e) { return fallback; }
-        }
-
         function updateConnectionBadgeUI(online) {
             isCloudConnected = online;
             var badge = document.getElementById('statusBadge');
             if (!badge) return;
-            var pendingList = loadFromLocalCache(LOCAL_KEYS.pendingHistory, []);
             if (online) {
                 badge.className = "status-badge online";
-                badge.innerText = pendingList.length > 0 ? "🔄 Menyinkronkan (" + pendingList.length + ")..." : "🌐 Mode Online (Cloud)";
+                badge.innerText = "🌐 Online (Direct Firebase)";
             } else {
                 badge.className = "status-badge offline";
-                badge.innerText = "⚠️ Mode Offline (Tersimpan Lokal" + (pendingList.length > 0 ? " • " + pendingList.length + " Antrean" : "") + ")";
+                badge.innerText = "🔴 Koneksi Terputus (Menghubungkan...)";
             }
         }
 
-        function syncTablesData() {
-            saveToLocalCache(LOCAL_KEYS.tables, tablesData);
-            if (db && isCloudConnected) {
-                try {
-                    db.ref('tables').set(tablesData).then(function() {
-                        localStorage.removeItem(LOCAL_KEYS.dirtyTables);
-                    }).catch(function() {
-                        localStorage.setItem(LOCAL_KEYS.dirtyTables, '1');
-                    });
-                } catch(e) {
-                    localStorage.setItem(LOCAL_KEYS.dirtyTables, '1');
-                }
-            } else {
-                localStorage.setItem(LOCAL_KEYS.dirtyTables, '1');
-            }
+        // UPDATE ATOMIK PER MEJA (tables/0, tables/1, dst.) AGAR TIDAK SALING TIMPA ANTAR PERANGKAT
+        function syncSingleTable(index) {
+            if (!db) return;
+            try {
+                db.ref('tables/' + index).set(tablesData[index]);
+            } catch(e) { console.log("Sync meja " + index + " gagal", e); }
         }
 
         function syncInventoryStock(itemName, newStockVal) {
-            saveToLocalCache(LOCAL_KEYS.inventory, inventoryData);
-            if (db && isCloudConnected) {
-                try {
-                    db.ref('inventory/' + itemName + '/stock').set(newStockVal).catch(function() {
-                        localStorage.setItem(LOCAL_KEYS.dirtyInventory, '1');
-                    });
-                } catch(e) {
-                    localStorage.setItem(LOCAL_KEYS.dirtyInventory, '1');
-                }
-            } else {
-                localStorage.setItem(LOCAL_KEYS.dirtyInventory, '1');
-            }
+            if (!db) return;
+            try {
+                db.ref('inventory/' + itemName + '/stock').set(newStockVal);
+            } catch(e) { console.log("Sync stok gagal", e); }
         }
 
         function pushHistoryData(historyItem) {
-            var tempKey = 'local_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-            dailyHistoryRaw[tempKey] = historyItem;
-            saveToLocalCache(LOCAL_KEYS.history, dailyHistoryRaw);
-
-            if (db && isCloudConnected) {
-                try {
-                    db.ref('history').push(historyItem).then(function() {
-                        delete dailyHistoryRaw[tempKey];
-                        saveToLocalCache(LOCAL_KEYS.history, dailyHistoryRaw);
-                    }).catch(function() {
-                        queueOfflineHistory(tempKey, historyItem);
-                    });
-                } catch(e) {
-                    queueOfflineHistory(tempKey, historyItem);
-                }
-            } else {
-                queueOfflineHistory(tempKey, historyItem);
+            if (!db) {
+                alert("⚠️ Koneksi Firebase belum terhubung!");
+                return;
             }
-        }
-
-        function queueOfflineHistory(tempKey, historyItem) {
-            var queue = loadFromLocalCache(LOCAL_KEYS.pendingHistory, []);
-            queue.push({ tempKey: tempKey, data: historyItem });
-            saveToLocalCache(LOCAL_KEYS.pendingHistory, queue);
-            updateConnectionBadgeUI(false);
-        }
-
-        function flushOfflineQueue() {
-            if (!db || !isCloudConnected) return;
-
-            if (localStorage.getItem(LOCAL_KEYS.dirtyTables) === '1') {
-                db.ref('tables').set(tablesData).then(function() {
-                    localStorage.removeItem(LOCAL_KEYS.dirtyTables);
-                }).catch(function() {});
-            }
-
-            if (localStorage.getItem(LOCAL_KEYS.dirtyInventory) === '1') {
-                db.ref('inventory').set(inventoryData).then(function() {
-                    localStorage.removeItem(LOCAL_KEYS.dirtyInventory);
-                }).catch(function() {});
-            }
-
-            var queue = loadFromLocalCache(LOCAL_KEYS.pendingHistory, []);
-            if (queue.length > 0) {
-                var remaining = [];
-                var processed = 0;
-                queue.forEach(function(entry) {
-                    db.ref('history').push(entry.data).then(function() {
-                        if (dailyHistoryRaw[entry.tempKey]) {
-                            delete dailyHistoryRaw[entry.tempKey];
-                            saveToLocalCache(LOCAL_KEYS.history, dailyHistoryRaw);
-                        }
-                        processed++;
-                        if (processed === queue.length) {
-                            saveToLocalCache(LOCAL_KEYS.pendingHistory, remaining);
-                            updateConnectionBadgeUI(true);
-                        }
-                    }).catch(function() {
-                        remaining.push(entry);
-                        processed++;
-                        if (processed === queue.length) {
-                            saveToLocalCache(LOCAL_KEYS.pendingHistory, remaining);
-                            updateConnectionBadgeUI(isCloudConnected);
-                        }
-                    });
-                });
-            } else {
-                updateConnectionBadgeUI(true);
-            }
+            try {
+                db.ref('history').push(historyItem);
+            } catch(e) { console.log("Push history gagal", e); }
         }
 
         window.addEventListener('online', function() {
-            updateConnectionBadgeUI(true);
-            flushOfflineQueue();
+            if (db) db.goOnline();
         });
 
         window.addEventListener('offline', function() {
             updateConnectionBadgeUI(false);
         });
-        // --------------------------------------------------------
 
         var TOTAL_TABLES = 6;
 
-        var bizProfile = loadFromLocalCache(LOCAL_KEYS.bizProfile, {
+        var bizProfile = {
             name: "R21 POOL & CAFE",
             address: "Jl. Biliar No. 21",
             phone: "0811-4989-333"
-        });
+        };
 
-        var currentIpRelay = localStorage.getItem(LOCAL_KEYS.relayIp) || '192.168.1.20';
+        var currentIpRelay = '192.168.1.20';
         var currentUserRole = localStorage.getItem('r21_user_role') || null;
         var currentUsername = localStorage.getItem('r21_username') || '';
-        var staffAccounts = loadFromLocalCache(LOCAL_KEYS.staffs, {});
-        var inventoryData = loadFromLocalCache(LOCAL_KEYS.inventory, {});
+        var staffAccounts = {};
+        var inventoryData = {};
 
         var defaultTables = Array(TOTAL_TABLES).fill(null).map(function() {
             return { 
@@ -1018,13 +938,14 @@
                 warned: false, expiredWarned: false, customerName: "", customerNote: "", fnbList: [] 
             };
         });
-        var tablesData = loadFromLocalCache(LOCAL_KEYS.tables, defaultTables);
+        var tablesData = JSON.parse(JSON.stringify(defaultTables));
 
-        var dailyHistoryRaw = loadFromLocalCache(LOCAL_KEYS.history, {});
+        var dailyHistoryRaw = {};
         var activeFnbTableIndex = null;
         var activePayTableIndex = null;
         var activeNoteTableIndex = null;
         var activeReduceTableIndex = null;
+        var activeEditHistoryKey = null;
         var tempFnbList = [];
         var posCartList = [];
         var pendingStartTableIndex = null;
@@ -1118,7 +1039,7 @@
             var nextState = !currentLightState;
             tablesData[index].lightStatus = nextState;
             sakelarLampu(index + 1, nextState);
-            syncTablesData();
+            syncSingleTable(index);
             renderTables();
         }
 
@@ -1167,9 +1088,8 @@
             
             var updatedProfile = { name: n, address: a, phone: p };
             bizProfile = updatedProfile;
-            saveToLocalCache(LOCAL_KEYS.bizProfile, bizProfile);
             applyBizProfileUI();
-            if (db && isCloudConnected) db.ref('bizProfile').set(updatedProfile);
+            if (db) db.ref('bizProfile').set(updatedProfile);
             alert("✅ Profil usaha berhasil diperbarui!");
         }
 
@@ -1177,9 +1097,8 @@
             var ip = document.getElementById('cfgRelayIp').value.trim();
             if (ip) {
                 currentIpRelay = ip;
-                localStorage.setItem(LOCAL_KEYS.relayIp, ip);
                 updateRelayBadge();
-                if (db && isCloudConnected) db.ref('currentIpRelay').set(ip);
+                if (db) db.ref('currentIpRelay').set(ip);
                 alert("✅ IP Relay berhasil diperbarui: " + ip);
             }
         }
@@ -1215,10 +1134,35 @@
             isPendingAddMoreTime = false;
         }
 
+        // FITUR EDIT JAM CERDAS: POTONG DURASI (PAKET) ATAU ATUR ALARM BATAS JAM (OPEN TABLE)
         function openReduceDurationModal(index) {
             activeReduceTableIndex = index;
-            document.getElementById('reduceModalTitle').innerText = "Potong Durasi Meja " + (index + 1);
-            document.getElementById('reduceMinutesInput').value = "30";
+            var t = tablesData[index];
+            var titleEl = document.getElementById('reduceModalTitle');
+            var descEl = document.getElementById('reduceModalDesc');
+            var labelEl = document.getElementById('reduceModalLabel');
+            var inputEl = document.getElementById('reduceMinutesInput');
+            var btnEl = document.getElementById('reduceModalConfirmBtn');
+
+            if (t && t.isRunning && t.isOpenTable) {
+                titleEl.innerText = "🔔 Alarm Batas Jam Open Table - Meja " + (index + 1);
+                descEl.style.color = "#38bdf8";
+                descEl.style.background = "#0f172a";
+                descEl.innerHTML = "⏱️ <b>Mode Open Table:</b> Atur batas durasi pengingat alarm (dalam menit, misal <b>120</b> = 2 Jam, <b>180</b> = 3 Jam). Isi <b>0</b> untuk mematikan alarm.";
+                labelEl.innerText = "Target Alarm Batas Waktu (Menit):";
+                inputEl.value = t.targetAlarmMins || 120;
+                btnEl.style.background = "#0284c7";
+                btnEl.innerText = "🔔 Simpan Target Alarm";
+            } else {
+                titleEl.innerText = "Potong Durasi Meja " + (index + 1);
+                descEl.style.color = "#fca5a5";
+                descEl.style.background = "#451a1a";
+                descEl.innerHTML = "⚠️ Kurangi durasi jika pelanggan batal/pulang awal. Waktu selesai dan biaya akan dihitung ulang secara otomatis.";
+                labelEl.innerText = "Kurangi Durasi Waktu (Menit):";
+                inputEl.value = "30";
+                btnEl.style.background = "#4f46e5";
+                btnEl.innerText = "✂️ Potong Durasi";
+            }
             document.getElementById('reduceDurationModal').style.display = 'flex';
         }
         function closeReduceModal() {
@@ -1230,15 +1174,31 @@
             if (activeReduceTableIndex === null) return;
             var index = activeReduceTableIndex;
             var t = tablesData[index];
-            var reduceMins = parseInt(document.getElementById('reduceMinutesInput').value) || 0;
-            
+            var inputMins = parseInt(document.getElementById('reduceMinutesInput').value);
+
+            if (t && t.isRunning && t.isOpenTable) {
+                if (isNaN(inputMins) || inputMins < 0) { alert("Masukkan jumlah menit target alarm yang valid!"); return; }
+                t.targetAlarmMins = inputMins;
+                t.warned = false;
+                syncSingleTable(index);
+                closeReduceModal();
+                renderTables();
+                if (inputMins > 0) {
+                    alert("🔔 Target alarm Open Table Meja " + (index + 1) + " diatur ke " + inputMins + " menit (" + (inputMins / 60) + " jam).");
+                } else {
+                    alert("🔕 Alarm pengingat Open Table Meja " + (index + 1) + " dinonaktifkan.");
+                }
+                return;
+            }
+
+            var reduceMins = inputMins || 0;
             if (reduceMins <= 0) { alert("Masukkan jumlah menit potong!"); return; }
             if ((t.bookedMinutes || 0) <= reduceMins) { alert("Durasi potong melebihi total durasi saat ini!"); return; }
 
             t.bookedMinutes -= reduceMins;
             t.endTime -= (reduceMins * 60 * 1000);
             
-            syncTablesData();
+            syncSingleTable(index);
             closeReduceModal();
             renderTables();
             alert("✅ Durasi Meja " + (index + 1) + " berhasil dipotong " + reduceMins + " menit.");
@@ -1259,7 +1219,7 @@
         function confirmSaveQuickNote() {
             if (activeNoteTableIndex === null) return;
             tablesData[activeNoteTableIndex].customerNote = document.getElementById('quickNoteInput').value.trim();
-            syncTablesData();
+            syncSingleTable(activeNoteTableIndex);
             closeQuickNoteModal();
             renderTables();
         }
@@ -1331,6 +1291,7 @@
             }
         }
 
+        // KONVERSI DUA ARAH PAKET <-> OPEN TABLE TANPA RESET JAM MULAI AWAL
         function executeAddTime(index, minutes, customerName, isOpenTable, isSpecialBonus, isAddingMoreTime) {
             sakelarLampu(index + 1, true);
 
@@ -1338,7 +1299,32 @@
             var currentTable = tablesData[index] || {};
             var isFreshStart = !currentTable.isRunning && !isAddingMoreTime;
 
-            if (isOpenTable) {
+            // 1. Konversi dari PAKET ke OPEN TABLE (lanjutkan startTime awal)
+            if (currentTable.isRunning && !currentTable.isOpenTable && isOpenTable) {
+                tablesData[index].startTime = currentTable.startTime || now;
+                tablesData[index].endTime = 0;
+                tablesData[index].bookedMinutes = 0;
+                tablesData[index].targetAlarmMins = minutes;
+                tablesData[index].isOpenTable = true;
+                tablesData[index].isSpecialBonus = false;
+            }
+            // 2. Konversi dari OPEN TABLE ke PAKET (hitung total durasi dari startTime awal)
+            else if (currentTable.isRunning && currentTable.isOpenTable && !isOpenTable && !isAddingMoreTime) {
+                var origStart = currentTable.startTime || now;
+                var elapsedMins = Math.ceil((now - origStart) / 60000);
+                if (minutes <= elapsedMins) {
+                    alert("⚠️ Waktu sudah berjalan " + elapsedMins + " menit. Masukkan total durasi paket lebih dari " + elapsedMins + " menit!");
+                    return;
+                }
+                tablesData[index].startTime = origStart;
+                tablesData[index].endTime = origStart + (minutes * 60 * 1000);
+                tablesData[index].bookedMinutes = minutes;
+                tablesData[index].targetAlarmMins = 0;
+                tablesData[index].isOpenTable = false;
+                tablesData[index].isSpecialBonus = isSpecialBonus || false;
+            }
+            // 3. Mulai baru atau tambah waktu normal
+            else if (isOpenTable) {
                 tablesData[index].startTime = now;
                 tablesData[index].endTime = 0;
                 tablesData[index].bookedMinutes = 0;
@@ -1372,7 +1358,7 @@
             var pesanMulai = "Selamat bermain. Meja " + (index + 1) + " telah dimulai " + modeTxt + ".";
             speakWarning(pesanMulai);
 
-            syncTablesData();
+            syncSingleTable(index);
             renderTables();
         }
         function renderTables() {
@@ -1561,7 +1547,7 @@
                         var warningSec = targetSec - 300;
                         if (elapsedSec >= warningSec && elapsedSec < targetSec && !table.warned) {
                             table.warned = true;
-                            syncTablesData();
+                            syncSingleTable(i);
                             speakWarning('Perhatian, main open table Meja ' + (i + 1) + ' mendekati ' + (table.targetAlarmMins / 60) + ' jam.');
                             cardEl.classList.add('warning');
                         }
@@ -1588,7 +1574,7 @@
                             if (table.isPaid) {
                                 clearTableDataLocal(i);
                             }
-                            syncTablesData();
+                            syncSingleTable(i);
                         }
 
                         if (normalControls && expiredControls) {
@@ -1625,7 +1611,7 @@
 
                         if (totalSeconds <= 300 && !table.warned) {
                             table.warned = true;
-                            syncTablesData();
+                            syncSingleTable(i);
                             speakWarning('Perhatian, waktu bermain Meja ' + (i + 1) + ' tersisa lima menit lagi.');
                             cardEl.classList.add('warning');
                         }
@@ -1746,7 +1732,8 @@
             tablesData[targetIndex] = JSON.parse(JSON.stringify(tablesData[activeMoveSourceIndex]));
             clearTableDataLocal(activeMoveSourceIndex);
 
-            syncTablesData();
+            syncSingleTable(activeMoveSourceIndex);
+            syncSingleTable(targetIndex);
             closeMoveTableModal();
             renderTables();
             alert("Berhasil pindah ke Meja " + (targetIndex + 1) + "!");
@@ -1769,7 +1756,7 @@
             if (confirm(pesan)) {
                 sakelarLampu(index + 1, false);
                 clearTableDataLocal(index);
-                syncTablesData();
+                syncSingleTable(index);
                 renderTables();
             }
         }
@@ -1904,7 +1891,7 @@
                 clearTableDataLocal(index);
             }
 
-            syncTablesData();
+            syncSingleTable(index);
 
             var voiceMethod = method === 'Split' ? 'split bill' : method.toLowerCase();
             speakWarning("Pembayaran " + voiceMethod + " berhasil.");
@@ -1912,11 +1899,10 @@
             closePayModal();
             renderTables();
             
-            var offlineTag = isCloudConnected ? "" : " (Tersimpan Lokal - Offline)";
             if (table.isSpecialBonus) {
                 alert("⭐ Transaksi Selesai (Bonus Khusus - Tidak Dicatat di Omset Laporan)!");
             } else {
-                alert("✅ Pembayaran Berhasil & Status Meja " + (index + 1) + " Set LUNAS!" + offlineTag);
+                alert("✅ Pembayaran Berhasil & Status Meja " + (index + 1) + " Set LUNAS!");
             }
         }
         function showPreviewTrx(key) {
@@ -1963,14 +1949,11 @@
             if (!name || price <= 0) { alert("Isi nama dan harga!"); return; }
 
             inventoryData[name] = { price: price, stock: stock };
-            saveToLocalCache(LOCAL_KEYS.inventory, inventoryData);
             renderInventoryList();
             populateStockDropdowns();
 
-            if (db && isCloudConnected) {
+            if (db) {
                 db.ref('inventory/' + name).set({ price: price, stock: stock });
-            } else {
-                localStorage.setItem(LOCAL_KEYS.dirtyInventory, '1');
             }
             
             alert("Barang '" + name + "' tersimpan!");
@@ -1998,13 +1981,10 @@
         function deleteInventoryItem(key) {
             if (confirm("Hapus '" + key + "'?")) { 
                 delete inventoryData[key];
-                saveToLocalCache(LOCAL_KEYS.inventory, inventoryData);
                 renderInventoryList();
                 populateStockDropdowns();
-                if (db && isCloudConnected) {
+                if (db) {
                     db.ref('inventory/' + key).remove();
-                } else {
-                    localStorage.setItem(LOCAL_KEYS.dirtyInventory, '1');
                 }
             }
         }
@@ -2092,9 +2072,9 @@
             pushHistoryData(historyItem);
 
             closePosCafeModal();
-            var offlineTag = isCloudConnected ? "" : " (Tersimpan Lokal - Offline)";
-            alert("✅ Transaksi Cafe Berhasil Disimpan!" + offlineTag);
+            alert("✅ Transaksi Cafe Berhasil Disimpan!");
         }
+
         function openFnbModal(index) {
             activeFnbTableIndex = index;
             tempFnbList = JSON.parse(JSON.stringify(tablesData[index].fnbList || []));
@@ -2141,7 +2121,7 @@
         function saveFnbModal() {
             if (activeFnbTableIndex !== null) { 
                 tablesData[activeFnbTableIndex].fnbList = tempFnbList; 
-                syncTablesData();
+                syncSingleTable(activeFnbTableIndex);
                 renderTables();
             }
             closeFnbModal();
@@ -2158,9 +2138,8 @@
             if (u.toLowerCase() === 'owner') { alert("Username 'owner' dilarang!"); return; }
 
             staffAccounts[u] = { password: p, role: 'kasir' };
-            saveToLocalCache(LOCAL_KEYS.staffs, staffAccounts);
             renderStaffList();
-            if (db && isCloudConnected) db.ref('staffs/' + u).set({ password: p, role: 'kasir' });
+            if (db) db.ref('staffs/' + u).set({ password: p, role: 'kasir' });
 
             alert("Akun '" + u + "' dibuat!"); uInput.value = ''; pInput.value = '';
         }
@@ -2168,9 +2147,8 @@
         function deleteStaffAccount(u) {
             if (confirm("Hapus akun '" + u + "'?")) { 
                 delete staffAccounts[u];
-                saveToLocalCache(LOCAL_KEYS.staffs, staffAccounts);
                 renderStaffList();
-                if (db && isCloudConnected) db.ref('staffs/' + u).remove();
+                if (db) db.ref('staffs/' + u).remove();
             }
         }
 
@@ -2252,6 +2230,92 @@
             });
         }
 
+        // --- FITUR UBAH METODE PEMBAYARAN DI RIWAYAT TRANSAKSI ---
+        function openEditHistoryPayModal(key) {
+            var item = dailyHistoryRaw[key];
+            if (!item) return;
+            activeEditHistoryKey = key;
+
+            var layananTxt = item.table === 'CAFE' ? 'Pesanan Cafe' : 'Meja ' + item.table;
+            document.getElementById('editHistPayInfo').innerHTML =
+                '<b>' + (item.customer || '-') + '</b> (' + layananTxt + ' • ' + (item.time || '-') + ')<br>' +
+                'Total Transaksi: <b style="color:#38bdf8;">' + formatRupiah(item.total || 0) + '</b>';
+
+            var sel = document.getElementById('editHistPayMethodSelect');
+            sel.value = item.method || 'Tunai';
+            toggleEditHistSplitInput();
+
+            if (item.method === 'Split') {
+                document.getElementById('editHistSplitCashInput').value = item.cashPaid || 0;
+                document.getElementById('editHistSplitQrisInput').value = item.qrisPaid || 0;
+            }
+            document.getElementById('editHistoryPayModal').style.display = 'flex';
+        }
+
+        function closeEditHistoryPayModal() {
+            document.getElementById('editHistoryPayModal').style.display = 'none';
+            activeEditHistoryKey = null;
+        }
+
+        function toggleEditHistSplitInput() {
+            var m = document.getElementById('editHistPayMethodSelect').value;
+            var div = document.getElementById('editHistSplitInputs');
+            if (m === 'Split') {
+                div.style.display = 'flex';
+                document.getElementById('editHistSplitCashInput').value = '';
+                document.getElementById('editHistSplitQrisInput').value = '';
+            } else {
+                div.style.display = 'none';
+            }
+        }
+
+        function calcEditHistSplitSisa() {
+            if (!activeEditHistoryKey || !dailyHistoryRaw[activeEditHistoryKey]) return;
+            var total = parseInt(dailyHistoryRaw[activeEditHistoryKey].total) || 0;
+            var cashVal = parseInt(document.getElementById('editHistSplitCashInput').value) || 0;
+            var qrisVal = total - cashVal;
+            document.getElementById('editHistSplitQrisInput').value = qrisVal > 0 ? qrisVal : 0;
+        }
+
+        function saveEditedHistoryPayment() {
+            if (!activeEditHistoryKey || !dailyHistoryRaw[activeEditHistoryKey]) return;
+            var item = dailyHistoryRaw[activeEditHistoryKey];
+            var total = parseInt(item.total) || 0;
+            var newMethod = document.getElementById('editHistPayMethodSelect').value;
+
+            var newCash = total;
+            var newQris = 0;
+
+            if (newMethod === 'Split') {
+                newCash = parseInt(document.getElementById('editHistSplitCashInput').value) || 0;
+                newQris = parseInt(document.getElementById('editHistSplitQrisInput').value) || 0;
+                if ((newCash + newQris) !== total) {
+                    alert("Jumlah Split Bill harus pas dengan total (" + formatRupiah(total) + ")!");
+                    return;
+                }
+            } else if (newMethod === 'QRIS') {
+                newCash = 0;
+                newQris = total;
+            }
+
+            item.method = newMethod;
+            item.cashPaid = newCash;
+            item.qrisPaid = newQris;
+
+            if (db) {
+                db.ref('history/' + activeEditHistoryKey).update({
+                    method: newMethod,
+                    cashPaid: newCash,
+                    qrisPaid: newQris
+                });
+            }
+
+            closeEditHistoryPayModal();
+            renderHistoryTable();
+            alert("✅ Metode pembayaran berhasil diubah ke " + newMethod + "!");
+        }
+        // --------------------------------------------------------
+
         function renderHistoryTable() {
             var tbody = document.getElementById('historyTableBody'); 
             if (!tbody) return;
@@ -2283,9 +2347,10 @@
                         '<td>' + (item.customer || '-') + '</td>' +
                         '<td><b>' + methodTxt + '</b></td>' +
                         '<td style="font-weight:bold; color:var(--price-color);">' + formatRupiah(item.total || 0) + '</td>' +
-                        '<td>' +
-                            '<button style="background:#0284c7; color:white; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; margin-right:4px;" onclick="showPreviewTrx(\'' + key + '\')">👁️</button>' +
-                            '<button style="background:#8b5cf6; color:white; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; margin-right:4px;" onclick="reprintHistory(\'' + key + '\')">🖨️</button>' + 
+                        '<td style="white-space:nowrap;">' +
+                            '<button style="background:#0284c7; color:white; border:none; padding:4px 7px; border-radius:4px; cursor:pointer; margin-right:3px;" title="Preview" onclick="showPreviewTrx(\'' + key + '\')">👁️</button>' +
+                            '<button style="background:#f59e0b; color:white; border:none; padding:4px 7px; border-radius:4px; cursor:pointer; margin-right:3px;" title="Ubah Metode Bayar" onclick="openEditHistoryPayModal(\'' + key + '\')">✏️</button>' +
+                            '<button style="background:#8b5cf6; color:white; border:none; padding:4px 7px; border-radius:4px; cursor:pointer; margin-right:3px;" title="Cetak Struk" onclick="reprintHistory(\'' + key + '\')">🖨️</button>' + 
                             deleteBtn + 
                         '</td>';
                     tbody.appendChild(tr);
@@ -2310,9 +2375,8 @@
             var passInput = prompt("🔒 Keamanan Owner: Masukkan Password Owner untuk menghapus transaksi ini:");
             if (passInput === "9999") {
                 delete dailyHistoryRaw[key];
-                saveToLocalCache(LOCAL_KEYS.history, dailyHistoryRaw);
                 renderHistoryTable();
-                if (db && isCloudConnected && !key.startsWith('local_')) {
+                if (db) {
                     db.ref('history/' + key).remove();
                 }
                 alert("✅ Transaksi berhasil dihapus.");
@@ -2390,7 +2454,7 @@
             window.open("https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent(message), '_blank');
         }
 
-        // --- FITUR TAMBAHAN: REKAP BULANAN & EXPORT PDF ---
+        // --- REKAP BULANAN & EXPORT PDF ---
         function normalizeOpDateToIso(rawStr) {
             if (!rawStr) return "";
             if (rawStr.indexOf('-') === 4) return rawStr.slice(0, 10);
@@ -2610,7 +2674,6 @@
             if (cleanPhone.startsWith('0')) cleanPhone = '62' + cleanPhone.substring(1);
             window.open("https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent(teks), '_blank');
         }
-        // -------------------------------------------------
 
         function setMode(mode) {
             currentMode = mode;
@@ -2631,21 +2694,30 @@
             }
         }
 
+        // AUTO-REFRESH SAAT LAYAR HP DIBUKA KEMBALI (visibilitychange & focus)
         function forceRebindFirebase() {
-            if (db && isCloudConnected) {
-                if (localStorage.getItem(LOCAL_KEYS.dirtyTables) === '1') {
-                    flushOfflineQueue();
-                    return;
-                }
+            if (!db) return;
+            try {
+                db.goOnline();
                 db.ref('tables').once('value').then(function(snap) {
                     var data = snap.val();
-                    if (data) { 
-                        tablesData = data; 
-                        saveToLocalCache(LOCAL_KEYS.tables, tablesData);
-                        renderTables(); 
+                    if (data) {
+                        for (var i = 0; i < TOTAL_TABLES; i++) {
+                            if (data[i]) tablesData[i] = data[i];
+                        }
+                        renderTables();
                     }
                 });
-            }
+                db.ref('history').once('value').then(function(snap) {
+                    dailyHistoryRaw = snap.val() || {};
+                    renderHistoryTable();
+                });
+                db.ref('inventory').once('value').then(function(snap) {
+                    inventoryData = snap.val() || {};
+                    renderInventoryList();
+                    populateStockDropdowns();
+                });
+            } catch(e) { console.log("Rebind Firebase error", e); }
         }
 
         document.addEventListener('visibilitychange', function() {
@@ -2671,17 +2743,12 @@
 
             if (db) {
                 db.ref('.info/connected').on('value', function(snap) {
-                    var connected = snap.val() === true;
-                    updateConnectionBadgeUI(connected);
-                    if (connected) {
-                        flushOfflineQueue();
-                    }
+                    updateConnectionBadgeUI(snap.val() === true);
                 });
 
                 db.ref('bizProfile').on('value', function(snap) {
                     if (snap.val()) { 
                         bizProfile = snap.val(); 
-                        saveToLocalCache(LOCAL_KEYS.bizProfile, bizProfile);
                         applyBizProfileUI(); 
                     }
                 });
@@ -2689,45 +2756,36 @@
                 db.ref('currentIpRelay').on('value', function(snap) {
                     if (snap.val()) { 
                         currentIpRelay = snap.val(); 
-                        localStorage.setItem(LOCAL_KEYS.relayIp, currentIpRelay);
                         updateRelayBadge(); 
                     }
                 });
 
                 db.ref('staffs').on('value', function(snap) {
                     staffAccounts = snap.val() || {};
-                    saveToLocalCache(LOCAL_KEYS.staffs, staffAccounts);
                     renderStaffList();
                 });
 
                 db.ref('inventory').on('value', function(snap) {
-                    if (localStorage.getItem(LOCAL_KEYS.dirtyInventory) !== '1') {
-                        inventoryData = snap.val() || {};
-                        saveToLocalCache(LOCAL_KEYS.inventory, inventoryData);
-                        renderInventoryList();
-                        populateStockDropdowns();
-                    }
+                    inventoryData = snap.val() || {};
+                    renderInventoryList();
+                    populateStockDropdowns();
                 });
 
-                db.ref('tables').on('value', function(snap) {
-                    if (localStorage.getItem(LOCAL_KEYS.dirtyTables) !== '1') {
-                        var data = snap.val();
-                        if (data) { 
-                            tablesData = data; 
-                            saveToLocalCache(LOCAL_KEYS.tables, tablesData);
-                            updateTimers(); 
-                        }
-                    }
-                });
+                // Listener per meja agar update atomik tables/0..5 langsung sinkron
+                for (var tIdx = 0; tIdx < TOTAL_TABLES; tIdx++) {
+                    (function(idx) {
+                        db.ref('tables/' + idx).on('value', function(snap) {
+                            var val = snap.val();
+                            if (val) {
+                                tablesData[idx] = val;
+                                updateTimers();
+                            }
+                        });
+                    })(tIdx);
+                }
 
                 db.ref('history').on('value', function(snap) {
-                    var remoteHist = snap.val() || {};
-                    var pending = loadFromLocalCache(LOCAL_KEYS.pendingHistory, []);
-                    pending.forEach(function(p) {
-                        remoteHist[p.tempKey] = p.data;
-                    });
-                    dailyHistoryRaw = remoteHist;
-                    saveToLocalCache(LOCAL_KEYS.history, dailyHistoryRaw);
+                    dailyHistoryRaw = snap.val() || {};
                     renderHistoryTable();
                 });
 
